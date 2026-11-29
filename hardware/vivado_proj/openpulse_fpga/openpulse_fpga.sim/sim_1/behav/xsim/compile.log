@@ -1,0 +1,8 @@
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/rtl/mac_pe.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mac_pe
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/rtl/systolic_array_4x4.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module systolic_array_4x4
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/sim/tb_systolic_array_4x4.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module tb_systolic_array_4x4
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/vivado_proj/openpulse_fpga/openpulse_fpga.sim/sim_1/behav/xsim/glbl.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module glbl

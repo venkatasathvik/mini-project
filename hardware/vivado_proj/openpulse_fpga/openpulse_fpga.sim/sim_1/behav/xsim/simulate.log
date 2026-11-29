@@ -1,0 +1,4 @@
+Time resolution is 1 ps
+Outputs: c0=300 (exp 300), c1=100 (exp 100), c2=0 (exp 0), c3=200 (exp 200)
+PASS: 4x4 Systolic Array bit-exact and aligned!
+$finish called at time : 155 ns : File "C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/sim/tb_systolic_array_4x4.v" Line 72

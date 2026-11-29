@@ -1,0 +1,8 @@
+0.7
+2020.2
+Nov 14 2025
+19:37:27
+C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/rtl/mac_pe.v,1791534231,verilog,,C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/rtl/systolic_array_4x4.v,,mac_pe,,,D:/sathvik/programs/2025.2/Vivado/data/rsb/busdef,,,,,
+C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/rtl/systolic_array_4x4.v,1795961234,verilog,,C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/sim/tb_systolic_array_4x4.v,,systolic_array_4x4,,,D:/sathvik/programs/2025.2/Vivado/data/rsb/busdef,,,,,
+C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/sim/tb_systolic_array_4x4.v,1795961281,verilog,,,,tb_systolic_array_4x4,,,D:/sathvik/programs/2025.2/Vivado/data/rsb/busdef,,,,,
+C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/vivado_proj/openpulse_fpga/openpulse_fpga.sim/sim_1/behav/xsim/glbl.v,1756381829,verilog,,,,glbl,,,,,,,,
