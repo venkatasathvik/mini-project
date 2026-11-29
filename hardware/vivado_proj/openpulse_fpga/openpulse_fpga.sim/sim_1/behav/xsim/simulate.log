@@ -8,3 +8,15 @@ Block Memory Generator module tb_openpulse_top.dut.u_frame_rom.inst.native_mem_m
  Block Memory Generator module loading initial data...
  Block Memory Generator data initialization complete.
 Block Memory Generator module tb_openpulse_top.dut.u_fc_rom.inst.native_mem_module.blk_mem_gen_v8_4_12_inst is using a behavioral model for simulation which will not precisely model memory collision behavior.
+=========================================================
+OpenPulse Hardware Inference Complete!
+Total Clock Cycles : 52264
+Latency @ 100 MHz  : 0.5226 ms
+Latency @ 200 MHz  : 0.2613 ms
+Final Logit (Dec)  : 503389
+Final Logit (Hex)  : 0x0007ae5d
+Classification     : CLOUDY (1)
+---------------------------------------------------------
+VERDICT: BIT-EXACT MATCH WITH GOLDEN CLOUDY (503389 / 0x0007AE5D)!
+=========================================================
+$finish called at time : 522765 ns : File "C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/sim/tb_openpulse_top.v" Line 59

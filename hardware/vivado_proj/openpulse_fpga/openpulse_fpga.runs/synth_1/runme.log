@@ -1,0 +1,442 @@
+
+*** Running vivado
+    with args -log openpulse_top.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source openpulse_top.tcl
+
+
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Sun Nov 29 21:50:40 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source openpulse_top.tcl -notrace
+Command: synth_design -top openpulse_top -part xc7s50csga324-1
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7s50'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7s50'
+INFO: [Device 21-403] Loading part xc7s50csga324-1
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 11112
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 1264.996 ; gain = 540.676
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'openpulse_top' [C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/rtl/openpulse_top.v:3]
+INFO: [Synth 8-6157] synthesizing module 'conv1_weights_rom' [C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/vivado_proj/openpulse_fpga/openpulse_fpga.runs/synth_1/.Xil/Vivado-20336-Sathvik/realtime/conv1_weights_rom_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'conv1_weights_rom' (0#1) [C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/vivado_proj/openpulse_fpga/openpulse_fpga.runs/synth_1/.Xil/Vivado-20336-Sathvik/realtime/conv1_weights_rom_stub.v:6]
+WARNING: [Synth 8-7071] port 'wea' of module 'conv1_weights_rom' is unconnected for instance 'u_conv1_rom' [C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/rtl/openpulse_top.v:42]
+WARNING: [Synth 8-7071] port 'dina' of module 'conv1_weights_rom' is unconnected for instance 'u_conv1_rom' [C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/rtl/openpulse_top.v:42]
+WARNING: [Synth 8-7023] instance 'u_conv1_rom' of module 'conv1_weights_rom' has 5 connections declared, but only 3 given [C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/rtl/openpulse_top.v:42]
+INFO: [Synth 8-6157] synthesizing module 'frame_img_rom' [C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/vivado_proj/openpulse_fpga/openpulse_fpga.runs/synth_1/.Xil/Vivado-20336-Sathvik/realtime/frame_img_rom_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'frame_img_rom' (0#1) [C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/vivado_proj/openpulse_fpga/openpulse_fpga.runs/synth_1/.Xil/Vivado-20336-Sathvik/realtime/frame_img_rom_stub.v:6]
+WARNING: [Synth 8-7071] port 'wea' of module 'frame_img_rom' is unconnected for instance 'u_frame_rom' [C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/rtl/openpulse_top.v:48]
+WARNING: [Synth 8-7071] port 'dina' of module 'frame_img_rom' is unconnected for instance 'u_frame_rom' [C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/rtl/openpulse_top.v:48]
+WARNING: [Synth 8-7023] instance 'u_frame_rom' of module 'frame_img_rom' has 5 connections declared, but only 3 given [C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/rtl/openpulse_top.v:48]
+INFO: [Synth 8-6157] synthesizing module 'fc_weights_rom' [C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/vivado_proj/openpulse_fpga/openpulse_fpga.runs/synth_1/.Xil/Vivado-20336-Sathvik/realtime/fc_weights_rom_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'fc_weights_rom' (0#1) [C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/vivado_proj/openpulse_fpga/openpulse_fpga.runs/synth_1/.Xil/Vivado-20336-Sathvik/realtime/fc_weights_rom_stub.v:6]
+WARNING: [Synth 8-7071] port 'wea' of module 'fc_weights_rom' is unconnected for instance 'u_fc_rom' [C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/rtl/openpulse_top.v:54]
+WARNING: [Synth 8-7071] port 'dina' of module 'fc_weights_rom' is unconnected for instance 'u_fc_rom' [C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/rtl/openpulse_top.v:54]
+WARNING: [Synth 8-7023] instance 'u_fc_rom' of module 'fc_weights_rom' has 5 connections declared, but only 3 given [C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/rtl/openpulse_top.v:54]
+INFO: [Synth 8-6157] synthesizing module 'vpg_top' [C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/rtl/vpg_top.v:3]
+	Parameter FRAME_SIZE bound to: 16384 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'vpg_top' (0#1) [C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/rtl/vpg_top.v:3]
+INFO: [Synth 8-6157] synthesizing module 'systolic_array_4x4' [C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/rtl/systolic_array_4x4.v:3]
+	Parameter DATA_WIDTH bound to: 8 - type: integer 
+	Parameter PSUM_WIDTH bound to: 32 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'mac_pe' [C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/rtl/mac_pe.v:3]
+	Parameter DATA_WIDTH bound to: 8 - type: integer 
+	Parameter PSUM_WIDTH bound to: 32 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'mac_pe' (0#1) [C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/rtl/mac_pe.v:3]
+INFO: [Synth 8-6155] done synthesizing module 'systolic_array_4x4' (0#1) [C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/rtl/systolic_array_4x4.v:3]
+INFO: [Synth 8-6155] done synthesizing module 'openpulse_top' (0#1) [C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/rtl/openpulse_top.v:3]
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:07 ; elapsed = 00:00:08 . Memory (MB): peak = 1409.160 ; gain = 684.840
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:07 ; elapsed = 00:00:08 . Memory (MB): peak = 1409.160 ; gain = 684.840
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:07 ; elapsed = 00:00:08 . Memory (MB): peak = 1409.160 ; gain = 684.840
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.031 . Memory (MB): peak = 1409.160 ; gain = 0.000
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [c:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/vivado_proj/openpulse_fpga/openpulse_fpga.gen/sources_1/ip/conv1_weights_rom/conv1_weights_rom/conv1_weights_rom_in_context.xdc] for cell 'u_conv1_rom'
+Finished Parsing XDC File [c:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/vivado_proj/openpulse_fpga/openpulse_fpga.gen/sources_1/ip/conv1_weights_rom/conv1_weights_rom/conv1_weights_rom_in_context.xdc] for cell 'u_conv1_rom'
+Parsing XDC File [c:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/vivado_proj/openpulse_fpga/openpulse_fpga.gen/sources_1/ip/fc_weights_rom/fc_weights_rom/fc_weights_rom_in_context.xdc] for cell 'u_fc_rom'
+Finished Parsing XDC File [c:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/vivado_proj/openpulse_fpga/openpulse_fpga.gen/sources_1/ip/fc_weights_rom/fc_weights_rom/fc_weights_rom_in_context.xdc] for cell 'u_fc_rom'
+Parsing XDC File [c:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/vivado_proj/openpulse_fpga/openpulse_fpga.gen/sources_1/ip/frame_img_rom/frame_img_rom/frame_img_rom_in_context.xdc] for cell 'u_frame_rom'
+Finished Parsing XDC File [c:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/vivado_proj/openpulse_fpga/openpulse_fpga.gen/sources_1/ip/frame_img_rom/frame_img_rom/frame_img_rom_in_context.xdc] for cell 'u_frame_rom'
+Parsing XDC File [C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/constraints.xdc]
+Finished Parsing XDC File [C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/constraints.xdc]
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1488.652 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.032 . Memory (MB): peak = 1488.652 ; gain = 0.000
+WARNING: [Timing 38-316] Clock period '20.000' specified during out-of-context synthesis of instance 'u_conv1_rom' at clock pin 'clka' is different from the actual clock period '10.000', this can lead to different synthesis results.
+WARNING: [Timing 38-316] Clock period '20.000' specified during out-of-context synthesis of instance 'u_fc_rom' at clock pin 'clka' is different from the actual clock period '10.000', this can lead to different synthesis results.
+WARNING: [Timing 38-316] Clock period '20.000' specified during out-of-context synthesis of instance 'u_frame_rom' at clock pin 'clka' is different from the actual clock period '10.000', this can lead to different synthesis results.
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:15 ; elapsed = 00:00:16 . Memory (MB): peak = 1489.078 ; gain = 764.758
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7s50csga324-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:15 ; elapsed = 00:00:16 . Memory (MB): peak = 1489.078 ; gain = 764.758
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:15 ; elapsed = 00:00:16 . Memory (MB): peak = 1489.078 ; gain = 764.758
+---------------------------------------------------------------------------------
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'openpulse_top'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                  S_IDLE |                              000 |                              000
+                S_LOAD_W |                              001 |                              001
+            S_PRELOAD_R0 |                              010 |                              010
+              S_RUN_PASS |                              011 |                              011
+               S_WAIT_FC |                              100 |                              100
+                  S_DONE |                              101 |                              101
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'openpulse_top'
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:16 ; elapsed = 00:00:17 . Memory (MB): peak = 1489.078 ; gain = 764.758
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input   32 Bit       Adders := 1     
+	   2 Input   20 Bit       Adders := 4     
+	   2 Input   14 Bit       Adders := 1     
+	   2 Input    8 Bit       Adders := 3     
+	   2 Input    7 Bit       Adders := 4     
+	   2 Input    6 Bit       Adders := 1     
+	   2 Input    4 Bit       Adders := 1     
+	   2 Input    2 Bit       Adders := 2     
++---Registers : 
+	               48 Bit    Registers := 1     
+	               32 Bit    Registers := 23    
+	               20 Bit    Registers := 1     
+	               14 Bit    Registers := 1     
+	                8 Bit    Registers := 61    
+	                7 Bit    Registers := 4     
+	                6 Bit    Registers := 2     
+	                4 Bit    Registers := 1     
+	                2 Bit    Registers := 5     
+	                1 Bit    Registers := 6     
++---RAMs : 
+	               2K Bit	(128 X 20 bit)          RAMs := 4     
+	               1K Bit	(64 X 20 bit)          RAMs := 8     
+	             1024 Bit	(128 X 8 bit)          RAMs := 3     
++---Muxes : 
+	   2 Input  128 Bit        Muxes := 2     
+	   2 Input   48 Bit        Muxes := 1     
+	   6 Input   48 Bit        Muxes := 1     
+	   2 Input   32 Bit        Muxes := 1     
+	   6 Input   32 Bit        Muxes := 1     
+	   2 Input   20 Bit        Muxes := 16    
+	   4 Input   20 Bit        Muxes := 1     
+	   2 Input    8 Bit        Muxes := 43    
+	   6 Input    8 Bit        Muxes := 3     
+	   6 Input    7 Bit        Muxes := 2     
+	   6 Input    6 Bit        Muxes := 1     
+	   2 Input    4 Bit        Muxes := 1     
+	   6 Input    4 Bit        Muxes := 1     
+	   6 Input    3 Bit        Muxes := 2     
+	   2 Input    3 Bit        Muxes := 1     
+	   2 Input    2 Bit        Muxes := 2     
+	   6 Input    2 Bit        Muxes := 5     
+	   2 Input    1 Bit        Muxes := 53    
+	   4 Input    1 Bit        Muxes := 36    
+	   6 Input    1 Bit        Muxes := 55    
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 120 (col length:60)
+BRAMs: 150 (col length: RAMB18 60 RAMB36 30)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+DSP Report: Generating DSP fc_acc0, operation Mode is: C+A2*B.
+DSP Report: register fc_pipe_act_reg is absorbed into DSP fc_acc0.
+DSP Report: operator fc_acc0 is absorbed into DSP fc_acc0.
+DSP Report: operator fc_prod is absorbed into DSP fc_acc0.
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:26 ; elapsed = 00:00:27 . Memory (MB): peak = 1550.969 ; gain = 826.648
+---------------------------------------------------------------------------------
+ Sort Area is  fc_acc0_0 : 0 0 : 1181 1181 : Used 1 time 0
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Distributed RAM: Preliminary Mapping Report (see note below)
++--------------+----------------+-----------+----------------------+-----------------+
+|Module Name   | RTL Object     | Inference | Size (Depth x Width) | Primitives      | 
++--------------+----------------+-----------+----------------------+-----------------+
+|openpulse_top | row_buf1_reg   | Implied   | 128 x 8              | RAM64M x 18     | 
+|openpulse_top | row_buf0_reg   | Implied   | 128 x 8              | RAM64M x 18     | 
+|openpulse_top | row_buf2_reg   | Implied   | 128 x 8              | RAM64M x 18     | 
+|openpulse_top | row_psum3_reg  | Implied   | 128 x 20             | RAM128X1S x 20  | 
+|openpulse_top | even_pool3_reg | Implied   | 64 x 20              | RAM64X1S x 20   | 
+|openpulse_top | fc_buf3_reg    | Implied   | 64 x 20              | RAM64M x 7      | 
+|openpulse_top | row_psum2_reg  | Implied   | 128 x 20             | RAM128X1S x 20  | 
+|openpulse_top | even_pool2_reg | Implied   | 64 x 20              | RAM64X1S x 20   | 
+|openpulse_top | fc_buf2_reg    | Implied   | 64 x 20              | RAM64M x 7      | 
+|openpulse_top | row_psum1_reg  | Implied   | 128 x 20             | RAM128X1S x 20  | 
+|openpulse_top | even_pool1_reg | Implied   | 64 x 20              | RAM64X1S x 20   | 
+|openpulse_top | fc_buf1_reg    | Implied   | 64 x 20              | RAM64M x 7      | 
+|openpulse_top | row_psum0_reg  | Implied   | 128 x 20             | RAM128X1S x 20  | 
+|openpulse_top | even_pool0_reg | Implied   | 64 x 20              | RAM64X1S x 20   | 
+|openpulse_top | fc_buf0_reg    | Implied   | 64 x 20              | RAM64M x 7      | 
++--------------+----------------+-----------+----------------------+-----------------+
+
+Note: The table above is a preliminary report that shows the Distributed RAMs at the current stage of the synthesis flow. Some Distributed RAMs may be reimplemented as non Distributed RAM primitives later in the synthesis flow. Multiple instantiated RAMs are reported only once.
+
+DSP: Preliminary Mapping Report (see note below. The ' indicates corresponding REG is set)
++--------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name   | DSP Mapping | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++--------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|openpulse_top | C+A2*B      | 20     | 8      | 48     | -      | 48     | 1    | 0    | 0    | -    | -     | 0    | 0    | 
++--------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+Note: The table above is a preliminary report that shows the DSPs inferred at the current stage of the synthesis flow. Some DSP may be reimplemented as non DSP primitives later in the synthesis flow. Multiple instantiated DSPs are reported only once.
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:33 ; elapsed = 00:00:35 . Memory (MB): peak = 1647.828 ; gain = 923.508
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:39 ; elapsed = 00:00:41 . Memory (MB): peak = 1785.867 ; gain = 1061.547
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Distributed RAM: Final Mapping Report
++--------------+----------------+-----------+----------------------+-----------------+
+|Module Name   | RTL Object     | Inference | Size (Depth x Width) | Primitives      | 
++--------------+----------------+-----------+----------------------+-----------------+
+|openpulse_top | row_buf1_reg   | Implied   | 128 x 8              | RAM64M x 18     | 
+|openpulse_top | row_buf0_reg   | Implied   | 128 x 8              | RAM64M x 18     | 
+|openpulse_top | row_buf2_reg   | Implied   | 128 x 8              | RAM64M x 18     | 
+|openpulse_top | row_psum3_reg  | Implied   | 128 x 20             | RAM128X1S x 20  | 
+|openpulse_top | even_pool3_reg | Implied   | 64 x 20              | RAM64X1S x 20   | 
+|openpulse_top | fc_buf3_reg    | Implied   | 64 x 20              | RAM64M x 7      | 
+|openpulse_top | row_psum2_reg  | Implied   | 128 x 20             | RAM128X1S x 20  | 
+|openpulse_top | even_pool2_reg | Implied   | 64 x 20              | RAM64X1S x 20   | 
+|openpulse_top | fc_buf2_reg    | Implied   | 64 x 20              | RAM64M x 7      | 
+|openpulse_top | row_psum1_reg  | Implied   | 128 x 20             | RAM128X1S x 20  | 
+|openpulse_top | even_pool1_reg | Implied   | 64 x 20              | RAM64X1S x 20   | 
+|openpulse_top | fc_buf1_reg    | Implied   | 64 x 20              | RAM64M x 7      | 
+|openpulse_top | row_psum0_reg  | Implied   | 128 x 20             | RAM128X1S x 20  | 
+|openpulse_top | even_pool0_reg | Implied   | 64 x 20              | RAM64X1S x 20   | 
+|openpulse_top | fc_buf0_reg    | Implied   | 64 x 20              | RAM64M x 7      | 
++--------------+----------------+-----------+----------------------+-----------------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:41 ; elapsed = 00:00:42 . Memory (MB): peak = 1787.434 ; gain = 1063.113
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+CRITICAL WARNING: [Synth 8-4442] BlackBox module u_conv1_rom has unconnected pin wea[0]
+CRITICAL WARNING: [Synth 8-4442] BlackBox module u_conv1_rom has unconnected pin dina[7]
+CRITICAL WARNING: [Synth 8-4442] BlackBox module u_conv1_rom has unconnected pin dina[6]
+CRITICAL WARNING: [Synth 8-4442] BlackBox module u_conv1_rom has unconnected pin dina[5]
+CRITICAL WARNING: [Synth 8-4442] BlackBox module u_conv1_rom has unconnected pin dina[4]
+CRITICAL WARNING: [Synth 8-4442] BlackBox module u_conv1_rom has unconnected pin dina[3]
+CRITICAL WARNING: [Synth 8-4442] BlackBox module u_conv1_rom has unconnected pin dina[2]
+CRITICAL WARNING: [Synth 8-4442] BlackBox module u_conv1_rom has unconnected pin dina[1]
+CRITICAL WARNING: [Synth 8-4442] BlackBox module u_conv1_rom has unconnected pin dina[0]
+CRITICAL WARNING: [Synth 8-4442] BlackBox module u_frame_rom has unconnected pin wea[0]
+CRITICAL WARNING: [Synth 8-4442] BlackBox module u_frame_rom has unconnected pin dina[7]
+CRITICAL WARNING: [Synth 8-4442] BlackBox module u_frame_rom has unconnected pin dina[6]
+CRITICAL WARNING: [Synth 8-4442] BlackBox module u_frame_rom has unconnected pin dina[5]
+CRITICAL WARNING: [Synth 8-4442] BlackBox module u_frame_rom has unconnected pin dina[4]
+CRITICAL WARNING: [Synth 8-4442] BlackBox module u_frame_rom has unconnected pin dina[3]
+CRITICAL WARNING: [Synth 8-4442] BlackBox module u_frame_rom has unconnected pin dina[2]
+CRITICAL WARNING: [Synth 8-4442] BlackBox module u_frame_rom has unconnected pin dina[1]
+CRITICAL WARNING: [Synth 8-4442] BlackBox module u_frame_rom has unconnected pin dina[0]
+CRITICAL WARNING: [Synth 8-4442] BlackBox module u_fc_rom has unconnected pin wea[0]
+CRITICAL WARNING: [Synth 8-4442] BlackBox module u_fc_rom has unconnected pin dina[7]
+CRITICAL WARNING: [Synth 8-4442] BlackBox module u_fc_rom has unconnected pin dina[6]
+CRITICAL WARNING: [Synth 8-4442] BlackBox module u_fc_rom has unconnected pin dina[5]
+CRITICAL WARNING: [Synth 8-4442] BlackBox module u_fc_rom has unconnected pin dina[4]
+CRITICAL WARNING: [Synth 8-4442] BlackBox module u_fc_rom has unconnected pin dina[3]
+CRITICAL WARNING: [Synth 8-4442] BlackBox module u_fc_rom has unconnected pin dina[2]
+CRITICAL WARNING: [Synth 8-4442] BlackBox module u_fc_rom has unconnected pin dina[1]
+CRITICAL WARNING: [Synth 8-4442] BlackBox module u_fc_rom has unconnected pin dina[0]
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:45 ; elapsed = 00:00:47 . Memory (MB): peak = 1945.824 ; gain = 1221.504
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:45 ; elapsed = 00:00:47 . Memory (MB): peak = 1945.824 ; gain = 1221.504
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:45 ; elapsed = 00:00:48 . Memory (MB): peak = 1945.824 ; gain = 1221.504
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:45 ; elapsed = 00:00:48 . Memory (MB): peak = 1945.824 ; gain = 1221.504
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:46 ; elapsed = 00:00:48 . Memory (MB): peak = 1945.824 ; gain = 1221.504
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:46 ; elapsed = 00:00:48 . Memory (MB): peak = 1945.824 ; gain = 1221.504
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Static Shift Register Report:
++--------------+-----------------------------------+--------+-------+--------------+--------------------+-------------------+--------+---------+
+|Module Name   | RTL Name                          | Length | Width | Reset Signal | Pull out first Reg | Pull out last Reg | SRL16E | SRLC32E | 
++--------------+-----------------------------------+--------+-------+--------------+--------------------+-------------------+--------+---------+
+|openpulse_top | u_systolic_array/valid_sr_reg[6]  | 7      | 1     | YES          | NO                 | YES               | 1      | 0       | 
+|openpulse_top | u_systolic_array/dsk_c0_2_reg[18] | 4      | 19    | YES          | NO                 | YES               | 19     | 0       | 
++--------------+-----------------------------------+--------+-------+--------------+--------------------+-------------------+--------+---------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+DSP Final Report (the ' indicates corresponding REG is set)
++--------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name   | DSP Mapping | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++--------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|openpulse_top | C'+A'*B     | 30     | 18     | 48     | -      | 48     | 1    | 0    | 1    | -    | -     | 0    | 0    | 
++--------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+
+Report BlackBoxes: 
++------+------------------+----------+
+|      |BlackBox name     |Instances |
++------+------------------+----------+
+|1     |conv1_weights_rom |         1|
+|2     |frame_img_rom     |         1|
+|3     |fc_weights_rom    |         1|
++------+------------------+----------+
+
+Report Cell Usage: 
++------+------------------+------+
+|      |Cell              |Count |
++------+------------------+------+
+|1     |conv1_weights_rom |     1|
+|2     |fc_weights_rom    |     1|
+|3     |frame_img_rom     |     1|
+|4     |BUFG              |     1|
+|5     |CARRY4            |   300|
+|6     |DSP48E1           |     1|
+|7     |LUT1              |    13|
+|8     |LUT2              |   489|
+|9     |LUT3              |   157|
+|10    |LUT4              |   731|
+|11    |LUT5              |   577|
+|12    |LUT6              |   807|
+|13    |RAM128X1S         |    80|
+|14    |RAM64M            |    82|
+|15    |RAM64X1S          |    80|
+|16    |SRL16E            |    20|
+|17    |FDRE              |   977|
+|18    |FDSE              |     2|
+|19    |IBUF              |     3|
+|20    |OBUF              |   114|
++------+------------------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:46 ; elapsed = 00:00:48 . Memory (MB): peak = 1945.824 ; gain = 1221.504
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 27 critical warnings and 0 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:37 ; elapsed = 00:00:46 . Memory (MB): peak = 1945.824 ; gain = 1141.586
+Synthesis Optimization Complete : Time (s): cpu = 00:00:46 ; elapsed = 00:00:48 . Memory (MB): peak = 1945.824 ; gain = 1221.504
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.065 . Memory (MB): peak = 1956.023 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 543 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 1 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.003 . Memory (MB): peak = 1959.711 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 242 instances were transformed.
+  RAM128X1S => RAM128X1S (MUXF7, RAMS64E(x2)): 80 instances
+  RAM64M => RAM64M (RAMD64E(x4)): 82 instances
+  RAM64X1S => RAM64X1S (RAMS64E): 80 instances
+
+Synth Design complete | Checksum: 1448285a
+INFO: [Common 17-83] Releasing license: Synthesis
+30 Infos, 12 Warnings, 27 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+INFO: [Common 17-600] The following parameters have non-default value.
+tcl.statsThreshold
+INFO: [runtcl-6] Synthesis results are not added to the cache due to CRITICAL_WARNING
+Write ShapeDB Complete: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.012 . Memory (MB): peak = 1959.711 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/vivado_proj/openpulse_fpga/openpulse_fpga.runs/synth_1/openpulse_top.dcp' has been generated.
+INFO: [Vivado 12-24828] Executing command : report_utilization -file openpulse_top_utilization_synth.rpt -pb openpulse_top_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Sun Nov 29 21:51:46 2026...

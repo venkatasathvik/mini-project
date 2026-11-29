@@ -1,6 +1,12 @@
 xpm_memory.sv,systemverilog,xpm,D:/sathvik/programs/2025.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv,incdir="D:/sathvik/programs/2025.2/Vivado/data/rsb/busdef"
 xpm_VCOMP.vhd,vhdl,xpm,D:/sathvik/programs/2025.2/Vivado/data/ip/xpm/xpm_VCOMP.vhd,incdir="D:/sathvik/programs/2025.2/Vivado/data/rsb/busdef"
+blk_mem_gen_v8_4.v,verilog,blk_mem_gen_v8_4_12,../../ipstatic/simulation/blk_mem_gen_v8_4.v,incdir="D:/sathvik/programs/2025.2/Vivado/data/rsb/busdef"
+fc_weights_rom.v,verilog,xil_defaultlib,../../../openpulse_fpga.gen/sources_1/ip/fc_weights_rom/sim/fc_weights_rom.v,incdir="D:/sathvik/programs/2025.2/Vivado/data/rsb/busdef"
+frame_img_rom.v,verilog,xil_defaultlib,../../../openpulse_fpga.gen/sources_1/ip/frame_img_rom/sim/frame_img_rom.v,incdir="D:/sathvik/programs/2025.2/Vivado/data/rsb/busdef"
+conv1_weights_rom.v,verilog,xil_defaultlib,../../../openpulse_fpga.gen/sources_1/ip/conv1_weights_rom/sim/conv1_weights_rom.v,incdir="D:/sathvik/programs/2025.2/Vivado/data/rsb/busdef"
 mac_pe.v,verilog,xil_defaultlib,../../../../../../../../../../OneDrive/Desktop/project work/mini-project/hardware/rtl/mac_pe.v,incdir="D:/sathvik/programs/2025.2/Vivado/data/rsb/busdef"
+openpulse_top.v,verilog,xil_defaultlib,../../../../../../../../../../OneDrive/Desktop/project work/mini-project/hardware/rtl/openpulse_top.v,incdir="D:/sathvik/programs/2025.2/Vivado/data/rsb/busdef"
 systolic_array_4x4.v,verilog,xil_defaultlib,../../../../../../../../../../OneDrive/Desktop/project work/mini-project/hardware/rtl/systolic_array_4x4.v,incdir="D:/sathvik/programs/2025.2/Vivado/data/rsb/busdef"
-tb_systolic_array_4x4.v,verilog,xil_defaultlib,../../../../../../../../../../OneDrive/Desktop/project work/mini-project/hardware/sim/tb_systolic_array_4x4.v,incdir="D:/sathvik/programs/2025.2/Vivado/data/rsb/busdef"
+vpg_top.v,verilog,xil_defaultlib,../../../../../../../../../../OneDrive/Desktop/project work/mini-project/hardware/rtl/vpg_top.v,incdir="D:/sathvik/programs/2025.2/Vivado/data/rsb/busdef"
+tb_openpulse_top.v,verilog,xil_defaultlib,../../../../../../../../../../OneDrive/Desktop/project work/mini-project/hardware/sim/tb_openpulse_top.v,incdir="D:/sathvik/programs/2025.2/Vivado/data/rsb/busdef"
 glbl.v,Verilog,xil_defaultlib,glbl.v
