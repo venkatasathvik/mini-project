@@ -1,0 +1,12 @@
+sv xpm -i "D:/sathvik/programs/2025.2/Vivado/data/rsb/busdef" \
+"D:/sathvik/programs/2025.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv" \
+
+verilog xil_defaultlib -i "D:/sathvik/programs/2025.2/Vivado/data/rsb/busdef" \
+"../../../../../rtl/mac_pe.v" \
+"../../../../../rtl/systolic_array_4x4.v" \
+"../../../../../sim/tb_systolic_array_4x4.v" \
+
+verilog xil_defaultlib "glbl.v"
+
+# Do not sort compile order
+nosort
