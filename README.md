@@ -10,7 +10,7 @@ Instead of downlinking raw imagery or attempting to run high-power GPUs that ove
 
 1. **Two-Stage Domain-Adapted Training (Software):** A hardware-constrained, bias-free Micro-CNN (`Conv2D 1 -> 4, 3x3` -> `ReLU` -> `2x2 MaxPool` -> `FC 16,384 -> 1`) is pretrained on Landsat 8 (`38-Cloud`) tiles and chronologically domain-adapted on midday **FY-2H geostationary satellite** visible-channel telemetry (Feb 1 – Apr 20 training; Apr 21 – May 20 strictly unseen testing).
 2. **Symmetric INT8 Quantization & Golden Locking:** Trained weights are quantized symmetrically to signed 8-bit integers (`Zero-Point = 0`) and exported as Xilinx `.coe` memory initialization files alongside bit-exact integer reference logits.
-3. **Zero-DRAM Streaming RTL Architecture (Hardware):** A **$4 \times 4$ Weight-Stationary Systolic Array** (16 Processing Elements) paired with rotating 3-row line buffers, sign-bit ReLU, on-the-fly $2 \times 2$ Max-Pooling, and a dedicated 48-bit DSP48E1 fully connected MAC streams $128 \times 128$ frames directly out of on-chip Block RAM on a **Spartan-7 (`xc7s50csga324-1`)** FPGA.
+3. **Zero-DRAM Streaming RTL Architecture (Hardware):** A $4 \times 4$ **Weight-Stationary Systolic Array** (16 Processing Elements) paired with rotating 3-row line buffers, sign-bit ReLU, on-the-fly $2 \times 2$ Max-Pooling, and a dedicated 48-bit DSP48E1 fully connected MAC streams $128 \times 128$ frames directly out of on-chip Block RAM on a **Spartan-7 (`xc7s50csga324-1`)** FPGA.
 
 > **Current Project Status:** The full software pipeline, `.coe` quantization, Vivado behavioral RTL simulation (bit-exact match for both Clear and Cloudy frames), and post-implementation timing, area, and power verification at **90 MHz** are complete. **Physical FPGA board deployment (live hardware-in-the-loop output) is currently in progress.**
 
@@ -41,7 +41,23 @@ CubeSats operate under three extreme hardware limits that directly justify a cus
 
 ---
 
-## 3. Repository Structure & File Directory
+## 3. What Kind of AI Model We Used (`OpenPulseCNN`)
+
+To make onboard cloud screening possible on a low-power CubeSat FPGA, we built a custom **TinyML / Edge-AI** vision model called **`OpenPulseCNN`**:
+
+* **Model Type:** A **Supervised, Shallow Convolutional Neural Network (Micro-CNN)**. Instead of using a massive deep network with dozens of layers (like ResNet or MobileNet), it uses just **one vision layer (`Conv1`)** and **one decision layer (`FC`)**.
+* **What It Does (Binary Image Classification):** It acts as a fast visual gatekeeper. It does not draw bounding boxes around clouds (like YOLO) or label every individual pixel (like U-Net)—it looks at a single $128 \times 128$ grayscale satellite tile and makes one simple yes/no decision: **CLEAR (`0`)** or **CLOUDY (`1`)**.
+* **How It Thinks in 4 Simple Steps:**
+  1. **Scan for Visual Clues (`Conv1`):** Slides four tiny $3 \times 3$ stencils (`36` learned numbers total) across the image to spot cloud edges, brightness, and texture patterns.
+  2. **Drop Negative Noise (`ReLU`):** Turns any negative filter response into `0` so only positive visual clues survive.
+  3. **Zoom Out to Keep the Strongest Clues ($2 \times 2$ `MaxPool`):** Keeps only the highest value in every $2 \times 2$ block, shrinking the data by $75\%$ (from $128 \times 128$ down to $64 \times 64$) while preserving strong cloud signals.
+  4. **Take One Weighted Vote (`FC` Layer):** Multiplies all `16,384` surviving clues ($4 \times 64 \times 64$) by their learned vote weights and adds them into a single final integer score (the logit)—**score $> 0$ predicts CLOUDY (`1`)**, and **score $\le 0$ predicts CLEAR (`0`)**.
+* **How It Learned (Two-Stage Transfer Learning):** First, it was pretrained on general **Landsat 8 (`38-Cloud`)** satellite photos to learn basic cloud textures. Second, it was domain-adapted on midday **FY-2H** satellite imagery so it matches the exact camera lighting and contrast of our unseen SkyPulse test set.
+* **How It Fits Inside an FPGA (Symmetric INT8 Post-Training Quantization):** After training in Python using decimals (`FP32`), every weight is rounded to a simple whole number (**INT8**, from `-128` to `+127`), with zero biases and no Batch Normalization. The entire trained AI brain contains only **`16,420` parameters ($\approx 16.4\text{ KB}$)**, allowing it to live completely inside the FPGA's built-in Block RAM and run strictly on fast, low-power integer math.
+
+---
+
+## 4. Repository Structure & File Directory
 
 ```text
 mini-project/
@@ -129,11 +145,11 @@ To run neural network inference inside a strict 1U CubeSat FPGA envelope with **
 | **Fully Connected Head (`FC`)** | `Linear(16,384 -> 1)` with raw signed logit output (no Sigmoid in RTL) | Dedicated concurrent `20-bit x 8-bit -> 48-bit` DSP48E1 MAC + `fc_weights_rom` (4 BRAM36) | Streams 256 pooled features per odd-row pair while the next row convolves, adding zero stall overhead and removing Sigmoid hardware. |
 | **Accumulation Bit-Width** | `int32` Conv1/Pool intermediates; `int64` FC reference accumulation | `20-bit` signed Conv1 partial sums; `48-bit` signed DSP48E1 FC accumulator | Prevents overflow or saturation across all `16,384` MAC terms, guaranteeing 100% bit-exact equivalence with Python. |
 | **Binary Decision Boundary** | Threshold at `logit > 0` (`0` = Clear, `1` = Cloudy) | Single combinational sign check: `is_cloudy = (!fc_acc[47]) && (fc_acc != 0)` | Produces a 1-bit flight decision flag in a single cycle without post-processing software. |
-| **Total Parameter Ceiling** | `16,420` total INT8 parameters (`36` Conv1 + `16,384` FC $\approx 16.04\text{ KB}$) | Entire model + test image fits in **8.5 / 75 BRAM36 tiles (`11.33%`)** | Ensures single-chip standalone execution at **$0.139\text{ W}$**, well inside the $1\text{–}2\text{ W}$ 1U CubeSat power budget. |
+| **Total Parameter Ceiling** | `16,420` total INT8 parameters (`36` Conv1 + `16,384` FC $\approx 16.04\text{ KB}$) | Entire model + test image fits in **8.5 / 75 BRAM36 tiles (`11.33%`)** | Ensures single-chip standalone execution at $0.139\text{ W}$, well inside the $1\text{–}2\text{ W}$ 1U CubeSat power budget. |
 
 ---
 
-## 4. End-to-End System Architecture Flowchart
+## 5. End-to-End System Architecture Flowchart
 
 The flowchart below illustrates the complete OpenPulse hardware-software co-design pipeline—from satellite dataset preparation and symmetric INT8 weight export down to the zero-DRAM FPGA streaming datapath on Spartan-7 (`xc7s50csga324-1`):
 
@@ -166,14 +182,13 @@ flowchart TD
 
 ---
 
-## 5. How to Get the Software Part Working (From Start to Accuracy & Golden Verification)
+## 6. How to Get the Software Part Working (From Start to Accuracy & Golden Verification)
 
 Follow these steps from the root `mini-project/` directory to prepare the datasets, train the CNN, run unseen SkyPulse accuracy checks, and verify the hardware `.coe` files from scratch.
 
 ### Prerequisites
 
 * Python 3.9+ with `torch`, `torchvision`, `numpy`, and `opencv-python` installed:
-
   ```powershell
   pip install torch torchvision numpy opencv-python
   ```
@@ -181,13 +196,10 @@ Follow these steps from the root `mini-project/` directory to prepare the datase
 ### Step 1 — Slice Landsat 8 & FY-2H SkyPulse Datasets
 
 1. Generate the balanced $128 \times 128$ Landsat 8 pretraining tiles (`dataset/clear` and `dataset/cloudy`):
-
    ```powershell
    python trainer\slicing.py
    ```
-
 2. Extract midday (11:00–14:59 IST) Channel 4 visible tiles from the FY-2H `.npy` archive with a strict chronological split (`Feb 1–Apr 20` -> `dataset_fy2h_train/`, `Apr 21–May 20` -> `test_dataset_of_skypulse/`):
-
    ```powershell
    python test_dataset_of_skypulse\slicing2.py
    ```
@@ -211,30 +223,24 @@ python trainer\main_ai_engine.py
 ### Step 3 — Validate `.coe` Files & Generate Golden Hardware Logits
 
 1. Verify exact weight counts, tensor shapes, and signed INT8 ranges (`[-128, +127]`):
-
    ```powershell
    python testing\coe_checker.py
    ```
-
 2. Export the two $128 \times 128$ golden test frames (`test_clear_img.coe` and `test_cloudy_img.coe`) for Vivado's `frame_img_rom`:
-
    ```powershell
    python testing\export_test_img_coe.py
    ```
-
 3. Run the pure-integer golden hardware simulator directly on the exported `.coe` files:
-
    ```powershell
    python testing\golden_model_coe.py
    ```
-
    * **Expected Locked Outputs:**
      * Clear (`tile_0000.png`): **`-1798483`** (`0xFFE48EAD`) -> **`CLEAR (0)`**
      * Cloudy (`tile_0000.png`): **`503389`** (`0x0007AE5D`) -> **`CLOUDY (1)`**
 
 ---
 
-## 6. How to Get the Hardware Part Working (Working of the Hardware)
+## 7. How to Get the Hardware Part Working (Working of the Hardware)
 
 ### Target Platform & Operating Specifications
 
@@ -290,12 +296,12 @@ Click **Generate** (*Out of context per IP*) for each ROM and wait for Out-of-Co
 
 ---
 
-## 7. Automated Test Cases & Verification Suite
+## 8. Automated Test Cases & Verification Suite
 
 Every stage of OpenPulse is verified by automated, self-checking scripts and Verilog testbenches to guarantee zero drift between PyTorch training and FPGA silicon logic:
 
 | Test Case ID | Test Name & Script / Module | What Is Automated & Tested | Expected Pass Criterion | Status |
-| :--- | :--- | :--- | :--- | :--- |
+| :---: | :--- | :--- | :--- | :---: |
 | **TC-01** | **Unseen SkyPulse Generalization** (`trainer/main_ai_engine.py`) | Evaluates 1,000 strictly held-out chronological FY-2H tiles (500 Clear, 500 Cloudy from Apr 21 – May 20). | Overall accuracy $\ge 75\%$ with balanced per-class scores. | **PASS (`78.10%`)** |
 | **TC-02** | **COE Weight Integrity Check** (`testing/coe_checker.py`) | Automatically parses exported hex `.coe` files back to signed INT8 arrays and validates shapes and bounds. | Exact counts (`36` Conv1, `16,384` FC) within `[-128, +127]`. | **PASS** |
 | **TC-03** | **Golden Integer Reference** (`testing/golden_model_coe.py`) | Runs pure-integer Conv2D -> ReLU -> MaxPool -> FC forward pass directly from `.coe` weights on Clear & Cloudy tiles. | Cleanly separated signed logits (`-1798483` Clear, `503389` Cloudy). | **PASS** |
@@ -306,7 +312,7 @@ Every stage of OpenPulse is verified by automated, self-checking scripts and Ver
 
 ---
 
-## 8. Simulation & Post-Implementation Outputs
+## 9. Simulation & Post-Implementation Outputs
 
 > **Note:** All hardware metrics below represent **Vivado Behavioral Simulation and Post-Implementation (Place & Route) results** on `xc7s50csga324-1`. Physical FPGA board bring-up and live hardware-in-the-loop measurements are ongoing next steps.
 
@@ -317,7 +323,7 @@ Every stage of OpenPulse is verified by automated, self-checking scripts and Ver
 * **Bit-Exact Golden Logits:** Clear = **`-1798483`** (`0xFFE48EAD`, `CLEAR (0)`), Cloudy = **`503389`** (`0x0007AE5D`, `CLOUDY (1)`)
 
 ![Unseen SkyPulse Accuracy Check](output%20screenshots/ai%20accrucy%20check.png)
-![COE File Creation & Integrity Check](output%20screenshots/coe%20file%20creation.png)
+![COE File Creation & Weight Validation](output%20screenshots/coe%20file%20creation.png)
 ![Golden Model Verification](output%20screenshots/golden%20model%20verification.png)
 
 ### Vivado Behavioral Simulation Waveforms (Bit-Exact Match)
@@ -336,7 +342,7 @@ Both test tiles complete in **`52,264` clock cycles** and match Python's integer
 
 ---
 
-## 9. Registered Outputs & 1U CubeSat Standards Compliance
+## 10. Registered Outputs & 1U CubeSat Standards Compliance
 
 All registered simulation and post-implementation metrics are verified below against standard **1U CubeSat Design Specification (CDS)** and Low Earth Orbit (LEO) operational envelopes:
 
@@ -344,16 +350,16 @@ All registered simulation and post-implementation metrics are verified below aga
 | :--- | :--- | :--- | :--- |
 | **Unseen Satellite Accuracy** | **78.10%** (Clear: 76.40% / Cloudy: 79.80%) | $\ge 75\%$ onboard pre-filtering gate | **PASS** — Reliably separates clear and cloud-covered FY-2H tiles without class bias, filtering out wasted downlink frames. |
 | **Hardware-Software Equivalence** | **100% Bit-Exact** (`-1798483` / `503389`) | Zero arithmetic drift in flight logic | **PASS** — Deterministic integer RTL reproduces the verified software model bit-for-bit across all 52,264 cycles. |
-| **Total On-Chip Power** | **$0.139\text{ W}$** ($0.069\text{ W}$ Dynamic + $0.071\text{ W}$ Static) | **$1\text{–}2\text{ W}$** total 1U orbital average power budget | **PASS** — Consumes only **~7%–14%** of a 1U CubeSat's entire solar power budget, leaving ample power for EPS, ADCS, and radio. |
+| **Total On-Chip Power** | $0.139\text{ W}$ ($0.069\text{ W}$ Dynamic + $0.071\text{ W}$ Static) | $1\text{–}2\text{ W}$ total 1U orbital average power budget | **PASS** — Consumes only $\approx 7\%\text{–}14\%$ of a 1U CubeSat's entire solar power budget, leaving ample power for EPS, ADCS, and radio. |
 | **Thermal Margin & Junction Temp** | $25.7^\circ\text{C}$ ($59.3^\circ\text{C}$ / $11.9\text{ W}$ thermal margin) | Passive conduction only (zero vacuum convection) | **PASS** — Sub-150 mW dissipation produces minimal self-heating ($0.7^\circ\text{C}$ rise over ambient), preventing thermal runaway in vacuum. |
 | **Timing Closure & Clock Speed** | **90 MHz** (`WNS = +0.201 ns`, `WHS = +0.019 ns`, `0` violations, $F_{\max} = 91.66\text{ MHz}$) | Glitch-free synchronous flight timing | **PASS** — Meets Setup, Hold, and Pulse Width constraints with zero failing endpoints across all 6,426 paths. |
-| **Inference Latency & Throughput** | **$0.5807\text{ ms / tile}$** (`52,264` cycles, **1,722 FPS**) | Real-time pushbroom / frame camera capture | **PASS** — Classifies tiles in under 0.6 ms with zero OS jitter, easily keeping pace with orbital optical sensors before storage or transmission. |
+| **Inference Latency & Throughput** | $0.5807\text{ ms / tile}$ (`52,264` cycles, **1,722 FPS**) | Real-time pushbroom / frame camera capture | **PASS** — Classifies tiles in under $0.6\text{ ms}$ with zero OS jitter, easily keeping pace with orbital optical sensors before storage or transmission. |
 | **Logic Footprint (LUTs & FFs)** | **2,917 LUTs (`8.95%`)** / **1,070 FFs (`1.64%`)** | Compact, low-cost COTS FPGA fabric | **PASS** — Over 90% of Spartan-7 logic remains free for telemetry framing, ECC/TMR fault-tolerance, or camera interfaces. |
 | **Memory & DSP Footprint** | **8.5 / 75 BRAM36 (`11.33%`)** / **1 / 120 DSP (`0.83%`)** | Zero external DRAM; compact PCB footprint | **PASS** — Eliminates external DDR chips (saving PCB space, routing power, and radiation-sensitive external memory interfaces). |
 
 ---
 
-## 10. Comparison: Current CubeSat Processing Systems vs. OpenPulse Processing Unit
+## 11. Comparison: Current CubeSat Processing Systems vs. OpenPulse Processing Unit
 
 OpenPulse specifically upgrades the **Onboard Payload Processing Unit** inside a CubeSat (leaving solar/power and radio subsystems unchanged). Below is how it outperforms current processing approaches used in small satellites:
 
@@ -361,14 +367,14 @@ OpenPulse specifically upgrades the **Onboard Payload Processing Unit** inside a
 | :--- | :--- | :--- | :--- |
 | **Compute Architecture** | Serial single-core scalar execution (1 instruction at a time) | Massive parallel ASIC/GPU arrays designed for ground/datacenter use | **Parallel $4 \times 4$ Weight-Stationary INT8 Systolic Array** (16 parallel MAC PEs + dedicated 48-bit FC DSP) |
 | **Onboard CNN Inference** | Too slow for real-time 2D convolutions; forces raw "store-and-forward" operation | High throughput, but physically unusable inside a 1U CubeSat envelope | **Real-time $0.5807\text{ ms/tile}$ (1,722 FPS)** at 90 MHz, enabling live in-orbit cloud rejection |
-| **Power & Thermal Fit (1U Vacuum)** | Low power (mW range), fits 1U envelope | **$15\text{–}70\text{ W}+$**; requires active cooling and overheats rapidly in space vacuum | **$0.139\text{ W}$ total on-chip power** ($25.7^\circ\text{C}$ junction temp); fits strict $1\text{–}2\text{ W}$ passive-cooled 1U budgets |
+| **Power & Thermal Fit (1U Vacuum)** | Low power (mW range), fits 1U envelope | $15\text{–}70\text{ W}+$; requires active cooling and overheats rapidly in space vacuum | **$0.139\text{ W}$ total on-chip power** ($25.7^\circ\text{C}$ junction temp); fits strict $1\text{–}2\text{ W}$ passive-cooled 1U budgets |
 | **Memory & Determinism** | Limited SRAM; OS/interrupt scheduling introduces latency jitter | External DDR/HBM memory dependency and host OS driver overhead | **Zero external DRAM, zero OS jitter** — deterministic `52,264`-cycle hardware streaming from on-chip BRAM |
 | **Downlink Bandwidth Impact** | Wastes scarce LEO ground-station passes transmitting cloud-obscured raw tiles | Not deployable in 1U class | **Filters cloudy tiles onboard**, multiplying useful clear-imagery downlink capacity without upgrading the radio |
 | **Reconfigurability & Openness** | Fixed instruction pipeline; low parallel compute ceiling | Closed-source proprietary silicon / high licensing and cost barriers | **100% transparent "white-box" Verilog RTL**; adaptable to new missions/models by swapping `.coe` BRAM files |
 
 ---
 
-## 11. Ongoing Work (Next Phase)
+## 12. Ongoing Work (Next Phase)
 
 * **Physical FPGA Hardware Deployment:** Pin assignment (`PACKAGE_PIN` / `IOSTANDARD`), bitstream generation, and UART/ILA hardware-in-the-loop validation on physical FPGA hardware.
 * **Live Optical Sensor Interface:** Replacing static `frame_img_rom` test frames with a real-time camera stream (e.g., MIPI CSI-2 / DVP).
