@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
-| Date         : Sun Nov 29 21:53:59 2026
+| Date         : Sun Nov 29 22:03:52 2026
 | Host         : Sathvik running 64-bit major release  (build 9200)
 | Command      : report_drc -file openpulse_top_drc_routed.rpt -pb openpulse_top_drc_routed.pb -rpx openpulse_top_drc_routed.rpx
 | Design       : openpulse_top
@@ -24,14 +24,14 @@ Table of Contents
       Design limits: <entire design considered>
            Ruledeck: default
              Max checks: <unlimited>
-             Checks found: 5
+             Checks found: 4
 +----------+------------------+-----------------------------------------------------+--------+
 | Rule     | Severity         | Description                                         | Checks |
 +----------+------------------+-----------------------------------------------------+--------+
 | NSTD-1   | Critical Warning | Unspecified I/O Standard                            | 1      |
 | UCIO-1   | Critical Warning | Unconstrained Logical Port                          | 1      |
 | CFGBVS-1 | Warning          | Missing CFGBVS and CONFIG_VOLTAGE Design Properties | 1      |
-| DPIP-1   | Warning          | Input pipelining                                    | 2      |
+| DPIP-1   | Warning          | Input pipelining                                    | 1      |
 +----------+------------------+-----------------------------------------------------+--------+
 
 2. REPORT DETAILS
@@ -64,11 +64,6 @@ Related violations: <none>
 DPIP-1#1 Warning
 Input pipelining  
 DSP fc_acc0 input fc_acc0/B[17:0] is not pipelined. Pipelining DSP48 input will improve performance.
-Related violations: <none>
-
-DPIP-1#2 Warning
-Input pipelining  
-DSP fc_acc0 input fc_acc0/C[47:0] is not pipelined. Pipelining DSP48 input will improve performance.
 Related violations: <none>
 
 

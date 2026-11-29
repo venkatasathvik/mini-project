@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
-| Date         : Sun Nov 29 21:53:15 2026
+| Date         : Sun Nov 29 22:03:19 2026
 | Host         : Sathvik running 64-bit major release  (build 9200)
 | Command      : report_control_sets -verbose -file openpulse_top_control_sets_placed.rpt
 | Design       : openpulse_top
@@ -58,12 +58,12 @@ Table of Contents
 +--------------+-----------------------+------------------------+-----------------+--------------+
 | Clock Enable | Synchronous Set/Reset | Asynchronous Set/Reset | Total Registers | Total Slices |
 +--------------+-----------------------+------------------------+-----------------+--------------+
-| No           | No                    | No                     |              31 |           15 |
+| No           | No                    | No                     |              31 |           11 |
 | No           | No                    | Yes                    |               0 |            0 |
-| No           | Yes                   | No                     |             499 |          188 |
-| Yes          | No                    | No                     |             288 |          162 |
+| No           | Yes                   | No                     |             499 |          183 |
+| Yes          | No                    | No                     |             288 |          152 |
 | Yes          | No                    | Yes                    |               0 |            0 |
-| Yes          | Yes                   | No                     |             300 |           95 |
+| Yes          | Yes                   | No                     |             252 |          103 |
 +--------------+-----------------------+------------------------+-----------------+--------------+
 
 
@@ -74,65 +74,65 @@ Table of Contents
 |  Clock Signal  |                  Enable Signal                 | Set/Reset Signal | Slice Load Count | Bel Load Count | Bels / Slice |
 +----------------+------------------------------------------------+------------------+------------------+----------------+--------------+
 |  clk_IBUF_BUFG | done_i_1_n_0                                   | rst_IBUF         |                1 |              1 |         1.00 |
-|  clk_IBUF_BUFG | w_k_cnt[3]_i_1_n_0                             | rst_IBUF         |                2 |              4 |         2.00 |
-|  clk_IBUF_BUFG | conv_w_addr[5]_i_1_n_0                         | rst_IBUF         |                2 |              6 |         3.00 |
-|  clk_IBUF_BUFG | bank_curr[1]_i_1_n_0                           | rst_IBUF         |                1 |              6 |         6.00 |
+|  clk_IBUF_BUFG | w_k_cnt[3]_i_1_n_0                             | rst_IBUF         |                1 |              4 |         4.00 |
 |  clk_IBUF_BUFG | fc_py[5]_i_1_n_0                               | rst_IBUF         |                3 |              6 |         2.00 |
-|  clk_IBUF_BUFG | row_y[6]_i_1_n_0                               | rst_IBUF         |                3 |              7 |         2.33 |
-|  clk_IBUF_BUFG | conv_w3[2][7]_i_1_n_0                          |                  |                5 |              8 |         1.60 |
-|  clk_IBUF_BUFG | conv_w3[3][7]_i_1_n_0                          |                  |                5 |              8 |         1.60 |
-|  clk_IBUF_BUFG | conv_w3[4][7]_i_1_n_0                          |                  |                4 |              8 |         2.00 |
-|  clk_IBUF_BUFG | conv_w3[6][7]_i_1_n_0                          |                  |                6 |              8 |         1.33 |
-|  clk_IBUF_BUFG | cyc_cnt[7]_i_1_n_0                             | rst_IBUF         |                7 |              8 |         1.14 |
-|  clk_IBUF_BUFG | conv_w3[8][7]_i_1_n_0                          |                  |                4 |              8 |         2.00 |
-|  clk_IBUF_BUFG | conv_w2[6][7]_i_1_n_0                          |                  |                5 |              8 |         1.60 |
-|  clk_IBUF_BUFG | conv_w0[8][7]_i_1_n_0                          |                  |                5 |              8 |         1.60 |
-|  clk_IBUF_BUFG | conv_w2[4][7]_i_1_n_0                          |                  |                3 |              8 |         2.67 |
-|  clk_IBUF_BUFG | conv_w3[5][7]_i_1_n_0                          |                  |                7 |              8 |         1.14 |
-|  clk_IBUF_BUFG | conv_w2[3][7]_i_1_n_0                          |                  |                6 |              8 |         1.33 |
-|  clk_IBUF_BUFG | conv_w2[2][7]_i_1_n_0                          |                  |                6 |              8 |         1.33 |
-|  clk_IBUF_BUFG | fc_idx[7]_i_1_n_0                              | rst_IBUF         |                4 |              8 |         2.00 |
-|  clk_IBUF_BUFG | preload_cnt[7]_i_1_n_0                         | rst_IBUF         |                3 |              8 |         2.67 |
-|  clk_IBUF_BUFG | conv_w1[5][7]_i_1_n_0                          |                  |                3 |              8 |         2.67 |
-|  clk_IBUF_BUFG | conv_w0[2][7]_i_1_n_0                          |                  |                6 |              8 |         1.33 |
-|  clk_IBUF_BUFG | conv_w1[0][7]_i_1_n_0                          |                  |                6 |              8 |         1.33 |
-|  clk_IBUF_BUFG | conv_w1[7][7]_i_1_n_0                          |                  |                5 |              8 |         1.60 |
-|  clk_IBUF_BUFG | conv_w1[6][7]_i_1_n_0                          |                  |                6 |              8 |         1.33 |
+|  clk_IBUF_BUFG | conv_w_addr[5]_i_1_n_0                         | rst_IBUF         |                2 |              6 |         3.00 |
+|  clk_IBUF_BUFG | bank_curr[1]_i_1_n_0                           | rst_IBUF         |                2 |              6 |         3.00 |
+|  clk_IBUF_BUFG | row_y[6]_i_1_n_0                               | rst_IBUF         |                4 |              7 |         1.75 |
 |  clk_IBUF_BUFG | conv_w0[0][7]_i_1_n_0                          |                  |                2 |              8 |         4.00 |
-|  clk_IBUF_BUFG | conv_w0[3][7]_i_1_n_0                          |                  |                3 |              8 |         2.67 |
+|  clk_IBUF_BUFG | conv_w0[1][7]_i_1_n_0                          |                  |                6 |              8 |         1.33 |
+|  clk_IBUF_BUFG | conv_w0[2][7]_i_1_n_0                          |                  |                4 |              8 |         2.00 |
+|  clk_IBUF_BUFG | conv_w3[8][7]_i_1_n_0                          |                  |                3 |              8 |         2.67 |
 |  clk_IBUF_BUFG | conv_w0[4][7]_i_1_n_0                          |                  |                3 |              8 |         2.67 |
-|  clk_IBUF_BUFG | conv_w0[5][7]_i_1_n_0                          |                  |                4 |              8 |         2.00 |
-|  clk_IBUF_BUFG | conv_w0[6][7]_i_1_n_0                          |                  |                4 |              8 |         2.00 |
-|  clk_IBUF_BUFG | conv_w2[8][7]_i_1_n_0                          |                  |                3 |              8 |         2.67 |
-|  clk_IBUF_BUFG | conv_w1[1][7]_i_1_n_0                          |                  |                3 |              8 |         2.67 |
-|  clk_IBUF_BUFG | conv_w1[2][7]_i_1_n_0                          |                  |                3 |              8 |         2.67 |
-|  clk_IBUF_BUFG | conv_w0[7][7]_i_1_n_0                          |                  |                4 |              8 |         2.00 |
-|  clk_IBUF_BUFG | conv_w1[3][7]_i_1_n_0                          |                  |                4 |              8 |         2.00 |
-|  clk_IBUF_BUFG | conv_w0[1][7]_i_1_n_0                          |                  |                4 |              8 |         2.00 |
-|  clk_IBUF_BUFG | conv_w1[4][7]_i_1_n_0                          |                  |                4 |              8 |         2.00 |
-|  clk_IBUF_BUFG | conv_w1[8][7]_i_1_n_0                          |                  |                5 |              8 |         1.60 |
-|  clk_IBUF_BUFG | conv_w2[7][7]_i_1_n_0                          |                  |                6 |              8 |         1.33 |
-|  clk_IBUF_BUFG | conv_w3[7][7]_i_1_n_0                          |                  |                6 |              8 |         1.33 |
-|  clk_IBUF_BUFG | conv_w2[1][7]_i_1_n_0                          |                  |                5 |              8 |         1.60 |
-|  clk_IBUF_BUFG | conv_w3[0][7]_i_1_n_0                          |                  |                5 |              8 |         1.60 |
-|  clk_IBUF_BUFG | conv_w2[0][7]_i_1_n_0                          |                  |                3 |              8 |         2.67 |
+|  clk_IBUF_BUFG | conv_w0[8][7]_i_1_n_0                          |                  |                2 |              8 |         4.00 |
 |  clk_IBUF_BUFG | conv_w3[1][7]_i_1_n_0                          |                  |                4 |              8 |         2.00 |
-|  clk_IBUF_BUFG | conv_w2[5][7]_i_1_n_0                          |                  |                5 |              8 |         1.60 |
-|  clk_IBUF_BUFG | u_systolic_array/FSM_sequential_state_reg[2]_0 | rst_IBUF         |                7 |             17 |         2.43 |
-|  clk_IBUF_BUFG | u_vpg/pclk_en                                  | rst_IBUF         |                7 |             21 |         3.00 |
-|  clk_IBUF_BUFG | cycle_count[31]_i_1_n_0                        | rst_IBUF         |               10 |             32 |         3.20 |
-|  clk_IBUF_BUFG | u_vpg/bank_next_reg[0]_0                       |                  |                9 |             36 |         4.00 |
-|  clk_IBUF_BUFG | u_vpg/bank_next_reg[0]                         |                  |                9 |             36 |         4.00 |
-|  clk_IBUF_BUFG | u_vpg/bank_next_reg[0]_1                       |                  |                9 |             36 |         4.00 |
-|  clk_IBUF_BUFG | u_vpg/bank_curr_reg[1]                         |                  |                9 |             36 |         4.00 |
-|  clk_IBUF_BUFG | u_vpg/bank_curr_reg[1]_0                       |                  |                9 |             36 |         4.00 |
+|  clk_IBUF_BUFG | conv_w3[2][7]_i_1_n_0                          |                  |                6 |              8 |         1.33 |
+|  clk_IBUF_BUFG | conv_w2[5][7]_i_1_n_0                          |                  |                3 |              8 |         2.67 |
+|  clk_IBUF_BUFG | conv_w2[6][7]_i_1_n_0                          |                  |                6 |              8 |         1.33 |
+|  clk_IBUF_BUFG | conv_w1[4][7]_i_1_n_0                          |                  |                2 |              8 |         4.00 |
+|  clk_IBUF_BUFG | conv_w0[7][7]_i_1_n_0                          |                  |                5 |              8 |         1.60 |
+|  clk_IBUF_BUFG | conv_w1[8][7]_i_1_n_0                          |                  |                2 |              8 |         4.00 |
+|  clk_IBUF_BUFG | conv_w3[4][7]_i_1_n_0                          |                  |                2 |              8 |         4.00 |
+|  clk_IBUF_BUFG | conv_w3[6][7]_i_1_n_0                          |                  |                6 |              8 |         1.33 |
+|  clk_IBUF_BUFG | conv_w1[7][7]_i_1_n_0                          |                  |                4 |              8 |         2.00 |
+|  clk_IBUF_BUFG | conv_w2[2][7]_i_1_n_0                          |                  |                7 |              8 |         1.14 |
+|  clk_IBUF_BUFG | conv_w1[6][7]_i_1_n_0                          |                  |                5 |              8 |         1.60 |
+|  clk_IBUF_BUFG | conv_w2[1][7]_i_1_n_0                          |                  |                3 |              8 |         2.67 |
+|  clk_IBUF_BUFG | cyc_cnt[7]_i_1_n_0                             | rst_IBUF         |                5 |              8 |         1.60 |
+|  clk_IBUF_BUFG | conv_w2[0][7]_i_1_n_0                          |                  |                5 |              8 |         1.60 |
+|  clk_IBUF_BUFG | conv_w3[7][7]_i_1_n_0                          |                  |                7 |              8 |         1.14 |
+|  clk_IBUF_BUFG | conv_w3[3][7]_i_1_n_0                          |                  |                7 |              8 |         1.14 |
+|  clk_IBUF_BUFG | conv_w1[2][7]_i_1_n_0                          |                  |                4 |              8 |         2.00 |
+|  clk_IBUF_BUFG | conv_w2[8][7]_i_1_n_0                          |                  |                4 |              8 |         2.00 |
+|  clk_IBUF_BUFG | conv_w2[3][7]_i_1_n_0                          |                  |                6 |              8 |         1.33 |
+|  clk_IBUF_BUFG | conv_w2[4][7]_i_1_n_0                          |                  |                4 |              8 |         2.00 |
+|  clk_IBUF_BUFG | conv_w3[0][7]_i_1_n_0                          |                  |                2 |              8 |         4.00 |
+|  clk_IBUF_BUFG | conv_w1[1][7]_i_1_n_0                          |                  |                4 |              8 |         2.00 |
+|  clk_IBUF_BUFG | conv_w1[5][7]_i_1_n_0                          |                  |                3 |              8 |         2.67 |
+|  clk_IBUF_BUFG | conv_w2[7][7]_i_1_n_0                          |                  |                5 |              8 |         1.60 |
+|  clk_IBUF_BUFG | conv_w1[3][7]_i_1_n_0                          |                  |                5 |              8 |         1.60 |
+|  clk_IBUF_BUFG | conv_w3[5][7]_i_1_n_0                          |                  |                3 |              8 |         2.67 |
+|  clk_IBUF_BUFG | conv_w0[6][7]_i_1_n_0                          |                  |                5 |              8 |         1.60 |
+|  clk_IBUF_BUFG | conv_w1[0][7]_i_1_n_0                          |                  |                3 |              8 |         2.67 |
+|  clk_IBUF_BUFG | fc_idx[7]_i_1_n_0                              | rst_IBUF         |                4 |              8 |         2.00 |
+|  clk_IBUF_BUFG | preload_cnt[7]_i_1_n_0                         | rst_IBUF         |                2 |              8 |         4.00 |
+|  clk_IBUF_BUFG | conv_w0[3][7]_i_1_n_0                          |                  |                4 |              8 |         2.00 |
+|  clk_IBUF_BUFG | conv_w0[5][7]_i_1_n_0                          |                  |                6 |              8 |         1.33 |
+|  clk_IBUF_BUFG | u_systolic_array/FSM_sequential_state_reg[2]_0 | rst_IBUF         |                5 |             17 |         3.40 |
+|  clk_IBUF_BUFG | u_vpg/pclk_en                                  | rst_IBUF         |                6 |             21 |         3.50 |
+|  clk_IBUF_BUFG | cycle_count[31]_i_1_n_0                        | rst_IBUF         |               11 |             32 |         2.91 |
 |  clk_IBUF_BUFG | u_vpg/bank_next_reg[0]_2                       |                  |                9 |             36 |         4.00 |
-|  clk_IBUF_BUFG |                                                |                  |               15 |             51 |         3.40 |
+|  clk_IBUF_BUFG | u_vpg/bank_curr_reg[1]_0                       |                  |                9 |             36 |         4.00 |
+|  clk_IBUF_BUFG | u_vpg/bank_next_reg[0]_0                       |                  |                9 |             36 |         4.00 |
+|  clk_IBUF_BUFG | u_vpg/bank_curr_reg[1]                         |                  |                9 |             36 |         4.00 |
+|  clk_IBUF_BUFG | u_vpg/bank_next_reg[0]_1                       |                  |                9 |             36 |         4.00 |
+|  clk_IBUF_BUFG | u_vpg/bank_next_reg[0]                         |                  |                9 |             36 |         4.00 |
+|  clk_IBUF_BUFG |                                                |                  |               11 |             51 |         4.64 |
 |  clk_IBUF_BUFG | u_systolic_array/even_pool0                    |                  |               21 |             80 |         3.81 |
 |  clk_IBUF_BUFG | u_systolic_array/p_0_in0_out                   |                  |               28 |            112 |         4.00 |
+|  clk_IBUF_BUFG | fc_acc0_i_1_n_0                                | rst_IBUF         |               57 |            128 |         2.25 |
 |  clk_IBUF_BUFG | u_systolic_array/valid_sr_reg[6]_0             |                  |               41 |            160 |         3.90 |
-|  clk_IBUF_BUFG | fc_acc0_i_1_n_0                                | rst_IBUF         |               45 |            176 |         3.91 |
-|  clk_IBUF_BUFG |                                                | rst_IBUF         |              188 |            499 |         2.65 |
+|  clk_IBUF_BUFG |                                                | rst_IBUF         |              183 |            499 |         2.73 |
 +----------------+------------------------------------------------+------------------+------------------+----------------+--------------+
 
 

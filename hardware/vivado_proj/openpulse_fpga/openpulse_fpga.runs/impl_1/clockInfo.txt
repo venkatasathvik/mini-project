@@ -1,6 +1,6 @@
 -------------------------------------
 | Tool Version : Vivado v.2025.2
-| Date         : Sun Nov 29 21:52:31 2026
+| Date         : Sun Nov 29 22:03:01 2026
 | Host         : Sathvik
 | Design       : design_1
 | Device       : xc7s50-csga324-1--

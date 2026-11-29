@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
-| Date             : Sun Nov 29 21:54:04 2026
+| Date             : Sun Nov 29 22:03:56 2026
 | Host             : Sathvik running 64-bit major release  (build 9200)
 | Command          : report_power -file openpulse_top_power_routed.rpt -pb openpulse_top_power_summary_routed.pb -rpx openpulse_top_power_routed.rpx
 | Design           : openpulse_top
@@ -30,10 +30,10 @@ Table of Contents
 ----------
 
 +--------------------------+--------------+
-| Total On-Chip Power (W)  | 0.147        |
+| Total On-Chip Power (W)  | 0.139        |
 | Design Power Budget (W)  | Unspecified* |
 | Power Budget Margin (W)  | NA           |
-| Dynamic (W)              | 0.076        |
+| Dynamic (W)              | 0.069        |
 | Device Static (W)        | 0.071        |
 | Effective TJA (C/W)      | 4.9          |
 | Max Ambient (C)          | 84.3         |
@@ -52,21 +52,21 @@ Table of Contents
 +--------------------------+-----------+----------+-----------+-----------------+
 | On-Chip                  | Power (W) | Used     | Available | Utilization (%) |
 +--------------------------+-----------+----------+-----------+-----------------+
-| Clocks                   |     0.007 |        3 |       --- |             --- |
-| Slice Logic              |     0.011 |     4974 |       --- |             --- |
-|   LUT as Logic           |     0.007 |     2344 |     32600 |            7.19 |
+| Clocks                   |     0.006 |        3 |       --- |             --- |
+| Slice Logic              |     0.009 |     4922 |       --- |             --- |
+|   LUT as Logic           |     0.006 |     2329 |     32600 |            7.14 |
 |   LUT as Distributed RAM |     0.002 |      568 |      9600 |            5.92 |
 |   CARRY4                 |    <0.001 |      300 |      8150 |            3.68 |
-|   Register               |    <0.001 |     1122 |     65200 |            1.72 |
+|   Register               |    <0.001 |     1070 |     65200 |            1.64 |
 |   LUT as Shift Register  |    <0.001 |       20 |      9600 |            0.21 |
 |   F7/F8 Muxes            |    <0.001 |       80 |     32600 |            0.25 |
 |   Others                 |     0.000 |       80 |       --- |             --- |
-| Signals                  |     0.013 |     4071 |       --- |             --- |
-| Block RAM                |     0.004 |      8.5 |        75 |           11.33 |
+| Signals                  |     0.012 |     4014 |       --- |             --- |
+| Block RAM                |     0.003 |      8.5 |        75 |           11.33 |
 | DSPs                     |    <0.001 |        1 |       120 |            0.83 |
-| I/O                      |     0.041 |      117 |       210 |           55.71 |
+| I/O                      |     0.037 |      117 |       210 |           55.71 |
 | Static Power             |     0.071 |          |           |                 |
-| Total                    |     0.147 |          |           |                 |
+| Total                    |     0.139 |          |           |                 |
 +--------------------------+-----------+----------+-----------+-----------------+
 
 
@@ -76,11 +76,11 @@ Table of Contents
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
 | Source    | Voltage (V) | Total (A) | Dynamic (A) | Static (A) | Powerup (A) | Budget (A)  | Margin (A) |
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
-| Vccint    |       1.000 |     0.045 |       0.035 |      0.010 |       NA    | Unspecified | NA         |
+| Vccint    |       1.000 |     0.041 |       0.032 |      0.010 |       NA    | Unspecified | NA         |
 | Vccaux    |       1.800 |     0.016 |       0.003 |      0.013 |       NA    | Unspecified | NA         |
 | Vcco33    |       3.300 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco25    |       2.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
-| Vcco18    |       1.800 |     0.020 |       0.019 |      0.001 |       NA    | Unspecified | NA         |
+| Vcco18    |       1.800 |     0.018 |       0.017 |      0.001 |       NA    | Unspecified | NA         |
 | Vcco15    |       1.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco135   |       1.350 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco12    |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
@@ -130,7 +130,7 @@ Table of Contents
 +---------+--------+-----------------+
 | Clock   | Domain | Constraint (ns) |
 +---------+--------+-----------------+
-| sys_clk | clk    |            10.0 |
+| sys_clk | clk    |            11.1 |
 +---------+--------+-----------------+
 
 
@@ -143,14 +143,14 @@ Table of Contents
 +------------------------+-----------+
 | Name                   | Power (W) |
 +------------------------+-----------+
-| openpulse_top          |     0.076 |
+| openpulse_top          |     0.069 |
 |   u_fc_rom             |     0.002 |
 |     U0                 |     0.002 |
 |       inst_blk_mem_gen |     0.002 |
-|   u_frame_rom          |     0.002 |
-|     U0                 |     0.002 |
-|       inst_blk_mem_gen |     0.002 |
-|   u_systolic_array     |     0.016 |
+|   u_frame_rom          |     0.001 |
+|     U0                 |     0.001 |
+|       inst_blk_mem_gen |     0.001 |
+|   u_systolic_array     |     0.014 |
 |     ROW[3].COL[3].u_pe |     0.002 |
 +------------------------+-----------+
 
