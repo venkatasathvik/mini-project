@@ -1,0 +1,16 @@
+# compile verilog/system verilog design source files
+verilog xil_defaultlib  --include "D:/sathvik/programs/2025.2/Vivado/data/rsb/busdef" \
+"../../../../openpulse_fpga.gen/sources_1/ip/fc_weights_rom/sim/fc_weights_rom.v" \
+"../../../../openpulse_fpga.gen/sources_1/ip/frame_img_rom/sim/frame_img_rom.v" \
+"../../../../openpulse_fpga.gen/sources_1/ip/conv1_weights_rom/sim/conv1_weights_rom.v" \
+"../../../../../../rtl/mac_pe.v" \
+"../../../../../../rtl/openpulse_top.v" \
+"../../../../../../rtl/systolic_array_4x4.v" \
+"../../../../../../rtl/vpg_top.v" \
+"../../../../../../sim/tb_openpulse_top.v" \
+
+# compile glbl module
+verilog xil_defaultlib "glbl.v"
+
+# Do not sort compile order
+nosort
