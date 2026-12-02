@@ -36,7 +36,7 @@ CubeSats operate under three extreme hardware limits that directly justify a cus
 
 | Clear Tile (Landsat 8 Golden Ref) | Cloudy Tile (Landsat 8 Golden Ref) | Unseen SkyPulse Clear (FY-2H) | Unseen SkyPulse Cloudy (FY-2H) |
 | :---: | :---: | :---: | :---: |
-| ![Clear Landsat 8](dataset/clear/tile_0000.png) | ![Cloudy Landsat 8](dataset/cloudy/tile_0000.png) | ![Unseen SkyPulse Clear](test_dataset_of_skypulse/clear/fy2h_test_clear_0000.png) | ![Unseen SkyPulse Cloudy](test_dataset_of_skypulse/cloudy/fy2h_test_cloudy_0000.png) |
+| ![Landsat 8 Clear Tile](dataset/clear/tile_0000.png) | ![Landsat 8 Cloudy Tile](dataset/cloudy/tile_0000.png) | ![SkyPulse FY-2H Clear Tile](test_dataset_of_skypulse/clear/fy2h_test_clear_0000.png) | ![SkyPulse FY-2H Cloudy Tile](test_dataset_of_skypulse/cloudy/fy2h_test_cloudy_0000.png) |
 | `dataset/clear/tile_0000.png` | `dataset/cloudy/tile_0000.png` | `fy2h_test_clear_0000.png` | `fy2h_test_cloudy_0000.png` |
 
 ---
@@ -52,7 +52,7 @@ To make onboard cloud screening possible on a low-power CubeSat FPGA, we built a
   2. **Drop Negative Noise (`ReLU`):** Turns any negative filter response into `0` so only positive visual clues survive.
   3. **Zoom Out to Keep the Strongest Clues ($2 \times 2$ `MaxPool`):** Keeps only the highest value in every $2 \times 2$ block, shrinking the data by $75\%$ (from $128 \times 128$ down to $64 \times 64$) while preserving strong cloud signals.
   4. **Take One Weighted Vote (`FC` Layer):** Multiplies all `16,384` surviving clues ($4 \times 64 \times 64$) by their learned vote weights and adds them into a single final integer score (the logit)—**score $> 0$ predicts CLOUDY (`1`)**, and **score $\le 0$ predicts CLEAR (`0`)**.
-* **How It Learned (Two-Stage Transfer Learning):** First, it was pretrained on general **Landsat 8 (`38-Cloud`)** satellite photos to learn basic cloud textures. Second, it was domain-adapted on midday **FY-2H** satellite imagery so it matches the exact camera lighting and contrast of our unseen SkyPulse test set.
+* **How It Learned (Two-Stage Transfer Learning):** First, it was pretrained on general **Landsat 8 (`38-Cloud`)** satellite photos [1], [2] to learn basic cloud textures. Second, it was domain-adapted on midday **FY-2H** satellite imagery so it matches the exact camera lighting and contrast of our unseen SkyPulse test set.
 * **How It Fits Inside an FPGA (Symmetric INT8 Post-Training Quantization):** After training in Python using decimals (`FP32`), every weight is rounded to a simple whole number (**INT8**, from `-128` to `+127`), with zero biases and no Batch Normalization. The entire trained AI brain contains only **`16,420` parameters ($\approx 16.4\text{ KB}$)**, allowing it to live completely inside the FPGA's built-in Block RAM and run strictly on fast, low-power integer math.
 
 ---
@@ -333,7 +333,7 @@ Every stage of OpenPulse is verified by automated, self-checking scripts and Ver
 * **Bit-Exact Golden Logits:** Clear = **`-1798483`** (`0xFFE48EAD`, `CLEAR (0)`), Cloudy = **`503389`** (`0x0007AE5D`, `CLOUDY (1)`)
 
 ![Unseen SkyPulse Accuracy Check](output%20screenshots/ai%20accrucy%20check.png)
-![COE File Creation Check](output%20screenshots/coe%20file%20creation.png)
+![COE File Creation & Integrity Check](output%20screenshots/coe%20file%20creation.png)
 ![Golden Model Verification](output%20screenshots/golden%20model%20verification.png)
 
 ### Vivado Behavioral Simulation Waveforms (Bit-Exact Match)
@@ -374,6 +374,7 @@ All registered simulation and post-implementation metrics are verified below aga
 To validate that OpenPulse delivers measurable mission and hardware improvements rather than standalone numbers, we benchmark our post-implementation Spartan-7 design (`xc7s50csga324-1` @ 90 MHz) across four independent axes: **mission downlink savings**, **published CubeSat Edge-AI accelerators**, **same-clock hardware architecture speedup**, and **conventional CubeSat processing systems**.
 
 ### A. System-Level Mission Baseline: Current 1U "Store-and-Forward" vs. OpenPulse
+
 Evaluated directly on our **1,000 strictly unseen FY-2H SkyPulse tiles** (`500` Clear, `500` Cloudy from Apr 21 – May 20):
 
 | Mission Metric (on 1,000 Unseen FY-2H Tiles) | Baseline 1U CubeSat (No Onboard AI) | **OpenPulse Onboard Pre-Filter** | Verified Improvement |
@@ -386,26 +387,27 @@ Evaluated directly on our **1,000 strictly unseen FY-2H SkyPulse tiles** (`500` 
 > **Engineering Trade-Off Note:** At the default `0` logit threshold, `118 / 500` clear tiles (`23.6%`) are falsely discarded. Because the RTL outputs the full signed `final_logit`, the decision boundary (`final_logit > T`) can be tuned in one line of Verilog to prioritize either higher clear-image retention or stricter cloud rejection.
 
 ### B. Published CubeSat Edge-AI Literature Benchmarks (Why Existing Accelerators Don't Fit 1U)
+
 Comparison against peer-reviewed satellite cloud-detection hardware accelerators:
 
 | System / Reference | Hardware Platform | Power | Latency / Tile | Energy / Inference | 1U CubeSat Fit ($1\text{–}2\text{ W}$ Budget) |
 | :--- | :--- | :---: | :---: | :---: | :--- |
-| **CloudScout** (Giuffrida et al., *Remote Sens.* 2020) | Intel Movidius Myriad 2 VPU | `1.8 W` | `325.0 ms` | `585.0 mJ` | Marginal (consumes nearly entire 1U budget; requires 2.1 MB weights + 121 MB RAM; built for 6U PhiSat-1) |
-| **CloudScout FPGA** (Rapuano et al., *Remote Sens.* 2021) | Xilinx Zynq UltraScale+ | `3.4 W` | `141.68 ms` | `481.7 mJ` | **Too high for 1U** ($24.5\times$ OpenPulse power) |
-| **CloudSatNet-1** (Pitonak et al., *Remote Sens.* 2022) | Xilinx Zynq FPGA (FINN) | `2.5 W` | `66.7 ms` (`15 FPS`) | `166.7 mJ` | **Too high for 1U** ($18.0\times$ OpenPulse power) |
-| **Jetson Nano Edge CNN** (2025 benchmark) | NVIDIA Jetson Nano (5 W GPU) | `5.0 W` | `46.1 – 70.4 ms` | `70 – 124 mJ` | **Unusable in 1U** (exceeds power & vacuum thermal limits) |
-| **STM32N6 TinyML CubeSat** (2026 benchmark) | 800 MHz Cortex-M55 + NPU | — | `3.22 – 30.38 ms` | `0.68 – 6.45 mJ` | Fits power, but $8.4\times\text{–}80\times$ more energy/inference |
+| **CloudScout** (Giuffrida et al., *Remote Sens.* 2020) [3] | Intel Movidius Myriad 2 VPU | `1.8 W` | `325.0 ms` | `585.0 mJ` | Marginal (consumes nearly entire 1U budget; requires 2.1 MB weights + 121 MB RAM; built for 6U PhiSat-1) |
+| **CloudScout FPGA** (Rapuano et al., *Remote Sens.* 2021) [4] | Xilinx Zynq UltraScale+ (ZU7EV) | `3.4 W` | `141.68 ms` | `481.7 mJ` | **Too high for 1U** ($24.5\times$ OpenPulse power) |
+| **CloudSatNet-1** (Pitonak et al., *Remote Sens.* 2022) [5] | Xilinx Zynq-7020 FPGA (FINN) | `2.5 W` | `66.7 ms` (`15 FPS`) | `166.7 mJ` | **Too high for 1U** ($18.0\times$ OpenPulse power) |
+| **STM32N6 TinyML CubeSat** (Capogrosso & Magno, *ICCPS* 2026) [7] | 800 MHz Cortex-M55 + NPU | — | `3.22 – 30.38 ms` | `0.68 – 6.45 mJ` | Fits power, but $8.4\times\text{–}80\times$ more energy/inference |
 | **OpenPulse (Ours, Post-Impl @ 90 MHz)** | **Spartan-7 (`xc7s50csga324-1`)** | **`0.139 W`** | **`0.5807 ms`** | **`0.0807 mJ`** | **Fits 1U cleanly** ($\approx 7\%\text{–}14\%$ of budget, zero DRAM, $25.7^\circ\text{C}$) |
 
 > **Scope Caveat:** CloudScout (`92%` OA) and CloudSatNet-1 run deeper multi-layer CNNs on larger $512 \times 512 \times 3$ multi-band inputs, yielding higher raw accuracy. OpenPulse deliberately trades multi-layer depth for a single-band $128 \times 128$, 16.4 KB Micro-CNN specifically to break below the **150 mW / zero-DRAM** barrier that prevents larger accelerators from flying on 1U CubeSats.
 
 ### C. Same-Clock Architectural Proof: Serial 1-MAC vs. OpenPulse $4 \times 4$ Systolic Array
-To isolate the speedup of the **systolic array architecture itself** running the exact same `OpenPulseCNN` workload (`(128 × 128 × 4 × 9) + 16,384 = 606,208` total MAC operations) at the exact same **90 MHz** clock:
+
+To isolate the speedup of the **systolic array architecture itself** running the exact same `OpenPulseCNN` workload (`(128 * 128 * 4 * 9) + 16,384 = 606,208` total MAC operations) at the exact same **90 MHz** clock:
 
 | Hardware Architecture (Same Model, Same 90 MHz Clock) | Cycles / Tile | Latency / Tile | Throughput | Verified Speedup |
 | :--- | :---: | :---: | :---: | :---: |
-| **Ideal Serial 1-MAC Engine** (1 MAC/cycle, zero stall overhead) | `606,208` | `6.7356 ms` | `148.5 FPS` | `1.00×` (Baseline) |
-| **OpenPulse $4 \times 4$ Systolic Array + Concurrent FC DSP** | **`52,264`** | **`0.5807 ms`** | **`1,722.0 FPS`** | **`11.60×` Faster** |
+| **Ideal Serial 1-MAC Engine** (1 MAC/cycle, zero stall overhead) | `606,208` | `6.7356 ms` | `148.5 FPS` | `1.00x` (Baseline) |
+| **OpenPulse $4 \times 4$ Systolic Array + Concurrent FC DSP** | **`52,264`** | **`0.5807 ms`** | **`1,722.0 FPS`** | **`11.60x` Faster** |
 
 ### D. Qualitative Comparison: Current CubeSat Processing Systems vs. OpenPulse
 
@@ -426,3 +428,48 @@ To isolate the speedup of the **systolic array architecture itself** running the
 * **Physical FPGA Hardware Deployment:** Pin assignment (`PACKAGE_PIN` / `IOSTANDARD`), bitstream generation, and UART/ILA hardware-in-the-loop validation on physical FPGA hardware.
 * **Live Optical Sensor Interface:** Replacing static `frame_img_rom` test frames with a real-time camera stream (e.g., MIPI CSI-2 / DVP).
 * **Dynamic Weight Reloading:** Adding a lightweight soft-core controller (RISC-V / MicroBlaze) to update `.coe` weights in orbit without full bitstream reflashing.
+
+---
+
+## 13. References & Institutional Acknowledgment
+
+### Dataset & Literature References
+
+1. S. Mohajerani and P. Saeedi, "Cloud-Net: An End-To-End Cloud Detection Algorithm for Landsat 8 Imagery," in *IGARSS 2019 - 2019 IEEE International Geoscience and Remote Sensing Symposium*, 2019, pp. 1029–1032, doi: `10.1109/IGARSS.2019.8898776`.
+2. S. Mohajerani, T. A. Krammer, and P. Saeedi, "A Cloud Detection Algorithm for Remote Sensing Images Using Fully Convolutional Neural Networks," in *2018 IEEE 20th International Workshop on Multimedia Signal Processing (MMSP)*, Aug. 2018, pp. 1–5, doi: `10.1109/MMSP.2018.8547095`.
+3. G. Giuffrida, L. Diana, F. de Gioia, G. Benelli, G. Meoni, M. Donati, and L. Fanucci, "CloudScout: A Deep Neural Network for On-Board Cloud Detection on Hyperspectral Images," *Remote Sensing*, vol. 12, no. 14, Art. no. 2205, Jul. 2020, doi: `10.3390/rs12142205`.
+4. E. Rapuano, G. Meoni, et al., "An FPGA-Based Hardware Accelerator for CNNs Inference on Board Satellites: Benchmarking with Myriad 2-Based Solution for the CloudScout Case Study," *Remote Sensing*, vol. 13, no. 8, Art. no. 1518, Apr. 2021, doi: `10.3390/rs13081518`.
+5. R. Pitonak, J. Mucha, L. Dobis, M. Javorka, and M. Marusin, "CloudSatNet-1: FPGA-Based Hardware-Accelerated Quantized CNN for Satellite On-Board Cloud Coverage Classification," *Remote Sensing*, vol. 14, no. 13, Art. no. 3180, Jul. 2022, doi: `10.3390/rs14133180`.
+6. M. Sun, Z. Li, A. Lu, Y. Li, S.-E. Chang, X. Ma, X. Lin, and Z. Fang, "FILM-QNN: Efficient FPGA Acceleration of Deep Neural Networks with Intra-Layer, Mixed-Precision Quantization," in *Proc. 2022 ACM/SIGDA International Symposium on Field-Programmable Gate Arrays (FPGA '22)*, Feb. 2022, doi: `10.1145/3490422.3502364`.
+7. L. Capogrosso and M. Magno, "TinyML Enhances CubeSat Mission Capabilities," in *Proc. 17th ACM/IEEE International Conference on Cyber-Physical Systems (ICCPS)*, 2026, arXiv: `2603.20174`.
+
+#### Landsat 8 (38-Cloud) Dataset BibTeX
+
+```bibtex
+@INPROCEEDINGS{38-cloud-1,
+  author={S. {Mohajerani} and P. {Saeedi}},
+  booktitle={IGARSS 2019 - 2019 IEEE International Geoscience and Remote Sensing Symposium},
+  title={{Cloud-Net: An End-To-End Cloud Detection Algorithm for Landsat 8 Imagery}},
+  year={2019},
+  volume={},
+  number={},
+  pages={1029-1032},
+  doi={10.1109/IGARSS.2019.8898776}
+}
+
+@INPROCEEDINGS{38-cloud-2,
+  author={S. Mohajerani and T. A. Krammer and P. Saeedi},
+  booktitle={2018 IEEE 20th International Workshop on Multimedia Signal Processing (MMSP)},
+  title={{A Cloud Detection Algorithm for Remote Sensing Images Using Fully Convolutional Neural Networks}},
+  year={2018},
+  pages={1-5},
+  doi={10.1109/MMSP.2018.8547095},
+  ISSN={2473-3628},
+  month={Aug}
+}
+```
+
+### Institutional Acknowledgment
+
+* **Supported by:** Center for RF, Remote Sensing and Data Analytics
+* **Affiliation:** BMSIT&M (BMS Institute of Technology and Management)
