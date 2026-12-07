@@ -1,0 +1,14 @@
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/rtl/mac_pe.v" into library work
+INFO: [VRFC 10-311] analyzing module mac_pe
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/rtl/systolic_array_4x4.v" into library work
+INFO: [VRFC 10-311] analyzing module systolic_array_4x4
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/rtl/vpg_top.v" into library work
+INFO: [VRFC 10-311] analyzing module vpg_top
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/rtl/openpulse_top.v" into library work
+INFO: [VRFC 10-311] analyzing module openpulse_top
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/batch_sim/rom_stubs.v" into library work
+INFO: [VRFC 10-311] analyzing module conv1_weights_rom
+INFO: [VRFC 10-311] analyzing module fc_weights_rom
+INFO: [VRFC 10-311] analyzing module frame_img_rom
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/batch_sim/tb_batch_openpulse.v" into library work
+INFO: [VRFC 10-311] analyzing module tb_batch_openpulse

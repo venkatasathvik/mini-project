@@ -1,0 +1,21 @@
+tile_idx,img_path,filename,gt_label,golden_logit,golden_pred
+0,C:\Users\sathv\OneDrive\Desktop\project work\mini-project\test_dataset_of_skypulse\clear\fy2h_test_clear_0000.png,fy2h_test_clear_0000.png,0,39154,1
+1,C:\Users\sathv\OneDrive\Desktop\project work\mini-project\test_dataset_of_skypulse\cloudy\fy2h_test_cloudy_0000.png,fy2h_test_cloudy_0000.png,1,977609,1
+2,C:\Users\sathv\OneDrive\Desktop\project work\mini-project\test_dataset_of_skypulse\clear\fy2h_test_clear_0001.png,fy2h_test_clear_0001.png,0,-139389,0
+3,C:\Users\sathv\OneDrive\Desktop\project work\mini-project\test_dataset_of_skypulse\cloudy\fy2h_test_cloudy_0001.png,fy2h_test_cloudy_0001.png,1,911455,1
+4,C:\Users\sathv\OneDrive\Desktop\project work\mini-project\test_dataset_of_skypulse\clear\fy2h_test_clear_0002.png,fy2h_test_clear_0002.png,0,-829949,0
+5,C:\Users\sathv\OneDrive\Desktop\project work\mini-project\test_dataset_of_skypulse\cloudy\fy2h_test_cloudy_0002.png,fy2h_test_cloudy_0002.png,1,-197681,0
+6,C:\Users\sathv\OneDrive\Desktop\project work\mini-project\test_dataset_of_skypulse\clear\fy2h_test_clear_0003.png,fy2h_test_clear_0003.png,0,-896179,0
+7,C:\Users\sathv\OneDrive\Desktop\project work\mini-project\test_dataset_of_skypulse\cloudy\fy2h_test_cloudy_0003.png,fy2h_test_cloudy_0003.png,1,836090,1
+8,C:\Users\sathv\OneDrive\Desktop\project work\mini-project\test_dataset_of_skypulse\clear\fy2h_test_clear_0004.png,fy2h_test_clear_0004.png,0,-1007676,0
+9,C:\Users\sathv\OneDrive\Desktop\project work\mini-project\test_dataset_of_skypulse\cloudy\fy2h_test_cloudy_0004.png,fy2h_test_cloudy_0004.png,1,406224,1
+10,C:\Users\sathv\OneDrive\Desktop\project work\mini-project\test_dataset_of_skypulse\clear\fy2h_test_clear_0005.png,fy2h_test_clear_0005.png,0,-1726659,0
+11,C:\Users\sathv\OneDrive\Desktop\project work\mini-project\test_dataset_of_skypulse\cloudy\fy2h_test_cloudy_0005.png,fy2h_test_cloudy_0005.png,1,394015,1
+12,C:\Users\sathv\OneDrive\Desktop\project work\mini-project\test_dataset_of_skypulse\clear\fy2h_test_clear_0006.png,fy2h_test_clear_0006.png,0,-353623,0
+13,C:\Users\sathv\OneDrive\Desktop\project work\mini-project\test_dataset_of_skypulse\cloudy\fy2h_test_cloudy_0006.png,fy2h_test_cloudy_0006.png,1,627589,1
+14,C:\Users\sathv\OneDrive\Desktop\project work\mini-project\test_dataset_of_skypulse\clear\fy2h_test_clear_0007.png,fy2h_test_clear_0007.png,0,-1400849,0
+15,C:\Users\sathv\OneDrive\Desktop\project work\mini-project\test_dataset_of_skypulse\cloudy\fy2h_test_cloudy_0007.png,fy2h_test_cloudy_0007.png,1,1706447,1
+16,C:\Users\sathv\OneDrive\Desktop\project work\mini-project\test_dataset_of_skypulse\clear\fy2h_test_clear_0008.png,fy2h_test_clear_0008.png,0,96870,1
+17,C:\Users\sathv\OneDrive\Desktop\project work\mini-project\test_dataset_of_skypulse\cloudy\fy2h_test_cloudy_0008.png,fy2h_test_cloudy_0008.png,1,1133771,1
+18,C:\Users\sathv\OneDrive\Desktop\project work\mini-project\test_dataset_of_skypulse\clear\fy2h_test_clear_0009.png,fy2h_test_clear_0009.png,0,-72632,0
+19,C:\Users\sathv\OneDrive\Desktop\project work\mini-project\test_dataset_of_skypulse\cloudy\fy2h_test_cloudy_0009.png,fy2h_test_cloudy_0009.png,1,1262843,1

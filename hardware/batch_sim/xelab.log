@@ -1,0 +1,20 @@
+Vivado Simulator v2025.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: D:/sathvik/programs/2025.2/Vivado/bin/unwrapped/win64.o/xelab.exe tb_batch_openpulse -s batch_sim_snap 
+Multi-threading is on. Using 6 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.conv1_weights_rom
+Compiling module work.frame_img_rom
+Compiling module work.fc_weights_rom
+Compiling module work.vpg_top
+Compiling module work.mac_pe
+Compiling module work.systolic_array_4x4_default
+Compiling module work.openpulse_top
+Compiling module work.tb_batch_openpulse
+Built simulation snapshot batch_sim_snap

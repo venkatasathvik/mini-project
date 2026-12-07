@@ -1,0 +1,10 @@
+0.7
+2020.2
+Nov 14 2025
+19:37:27
+C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/batch_sim/rom_stubs.v,1796640383,verilog,,C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/batch_sim/tb_batch_openpulse.v,,conv1_weights_rom;fc_weights_rom;frame_img_rom,,,,,,,,
+C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/batch_sim/tb_batch_openpulse.v,1796640415,verilog,,,,tb_batch_openpulse,,,,,,,,
+C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/rtl/mac_pe.v,1791534231,verilog,,C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/rtl/systolic_array_4x4.v,,mac_pe,,,,,,,,
+C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/rtl/openpulse_top.v,1795963717,verilog,,C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/batch_sim/rom_stubs.v,,openpulse_top,,,,,,,,
+C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/rtl/systolic_array_4x4.v,1795961234,verilog,,C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/rtl/vpg_top.v,,systolic_array_4x4,,,,,,,,
+C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/rtl/vpg_top.v,1795961258,verilog,,C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/rtl/openpulse_top.v,,vpg_top,,,,,,,,
