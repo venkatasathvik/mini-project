@@ -1,0 +1,62 @@
+#-----------------------------------------------------------
+# xsim v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Tue Dec  8 11:39:22 2026
+# Process ID         : 15660
+# Current directory  : C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/batch_sim
+# Command line       : xsim.exe -mode tcl -source {xsim.dir/batch_sim_snap/xsim_script.tcl}
+# Log file           : C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/batch_sim/xsim.log
+# Journal file       : C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/batch_sim\xsim.jou
+# Running On         : Sathvik
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : 11th Gen Intel(R) Core(TM) i5-1145G7 @ 2.60GHz
+# CPU Frequency      : 1498 MHz
+# CPU Physical cores : 4
+# CPU Logical cores  : 8
+# Host memory        : 16889 MB
+# Swap memory        : 4294 MB
+# Total Virtual      : 21184 MB
+# Available Virtual  : 6253 MB
+#-----------------------------------------------------------
+source xsim.dir/batch_sim_snap/xsim_script.tcl
+# xsim {batch_sim_snap} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+====================================================================================
+  OpenPulse RTL Sequential Batch Verification (Untouched openpulse_top @ 90 MHz)    
+====================================================================================
+ Tile | GT     | RTL Pred |   RTL Logit | Golden Logit | Cycles | Bit-Exact 
+------+--------+----------+-------------+--------------+--------+-----------
+   0  | CLEAR  |  CLOUDY  |       39154 |        39154 |  52264 |   PASS
+   1  | CLOUDY |  CLOUDY  |      977609 |       977609 |  52264 |   PASS
+   2  | CLEAR  |  CLEAR   |     -139389 |      -139389 |  52264 |   PASS
+   3  | CLOUDY |  CLOUDY  |      911455 |       911455 |  52264 |   PASS
+   4  | CLEAR  |  CLEAR   |     -829949 |      -829949 |  52264 |   PASS
+   5  | CLOUDY |  CLEAR   |     -197681 |      -197681 |  52264 |   PASS
+   6  | CLEAR  |  CLEAR   |     -896179 |      -896179 |  52264 |   PASS
+   7  | CLOUDY |  CLOUDY  |      836090 |       836090 |  52264 |   PASS
+   8  | CLEAR  |  CLEAR   |    -1007676 |     -1007676 |  52264 |   PASS
+   9  | CLOUDY |  CLOUDY  |      406224 |       406224 |  52264 |   PASS
+  10  | CLEAR  |  CLEAR   |    -1726659 |     -1726659 |  52264 |   PASS
+  11  | CLOUDY |  CLOUDY  |      394015 |       394015 |  52264 |   PASS
+  12  | CLEAR  |  CLEAR   |     -353623 |      -353623 |  52264 |   PASS
+  13  | CLOUDY |  CLOUDY  |      627589 |       627589 |  52264 |   PASS
+  14  | CLEAR  |  CLEAR   |    -1400849 |     -1400849 |  52264 |   PASS
+  15  | CLOUDY |  CLOUDY  |     1706447 |      1706447 |  52264 |   PASS
+  16  | CLEAR  |  CLOUDY  |       96870 |        96870 |  52264 |   PASS
+  17  | CLOUDY |  CLOUDY  |     1133771 |      1133771 |  52264 |   PASS
+  18  | CLEAR  |  CLEAR   |      -72632 |       -72632 |  52264 |   PASS
+  19  | CLOUDY |  CLOUDY  |     1262843 |      1262843 |  52264 |   PASS
+====================================================================================
+ Bit-Exact RTL vs Python : 20 / 20 (100% Hardware Equivalence)
+ Batch Classification    : 17 / 20 Correct
+ Downlink Frames Saved   : 11 / 20 Cloudy Tiles Filtered Out
+ Total Hardware Cycles   : 1045280 cycles (11.61 ms total @ 90 MHz)
+====================================================================================
+$finish called at time : 10454595 ns : File "C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/batch_sim/tb_batch_openpulse.v" Line 104
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:07 . Memory (MB): peak = 219.367 ; gain = 0.000
+exit
+INFO: [Common 17-206] Exiting xsim at Tue Dec  8 11:39:32 2026...
