@@ -76,7 +76,7 @@ set_property ip_output_repo {c:/Users/sathv/OneDrive/Desktop/project work/mini-p
 set_property ip_cache_permissions {read write} [current_project]
 OPTRACE "Creating in-memory project" END { }
 OPTRACE "Adding files" START { }
-read_ip -quiet {{c:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/vivado_proj/openpulse_fpga/openpulse_fpga.srcs/sources_1/ip/fc_weights_rom/fc_weights_rom.xci}}
+read_ip -quiet {{C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/vivado_proj/openpulse_fpga/openpulse_fpga.srcs/sources_1/ip/fc_weights_rom/fc_weights_rom.xci}}
 set_property used_in_implementation false [get_files -all {{c:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/vivado_proj/openpulse_fpga/openpulse_fpga.gen/sources_1/ip/fc_weights_rom/fc_weights_rom_ooc.xdc}}]
 
 OPTRACE "Adding files" END { }

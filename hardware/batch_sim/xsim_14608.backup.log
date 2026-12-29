@@ -3,8 +3,8 @@
 # SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
 # IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
 # SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
-# Start of session at: Tue Dec  8 10:53:39 2026
-# Process ID         : 10628
+# Start of session at: Fri Dec 11 23:32:50 2026
+# Process ID         : 14608
 # Current directory  : C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/batch_sim
 # Command line       : xsim.exe -mode tcl -source {xsim.dir/batch_sim_snap/xsim_script.tcl}
 # Log file           : C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/batch_sim/xsim.log
@@ -19,7 +19,7 @@
 # Host memory        : 16889 MB
 # Swap memory        : 4294 MB
 # Total Virtual      : 21184 MB
-# Available Virtual  : 6290 MB
+# Available Virtual  : 11531 MB
 #-----------------------------------------------------------
 source xsim.dir/batch_sim_snap/xsim_script.tcl
 # xsim {batch_sim_snap} -autoloadwcfg -runall
@@ -57,6 +57,6 @@ run -all
  Total Hardware Cycles   : 1045280 cycles (11.61 ms total @ 90 MHz)
 ====================================================================================
 $finish called at time : 10454595 ns : File "C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/batch_sim/tb_batch_openpulse.v" Line 104
-run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:08 . Memory (MB): peak = 219.227 ; gain = 0.000
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:08 . Memory (MB): peak = 222.742 ; gain = 0.000
 exit
-INFO: [Common 17-206] Exiting xsim at Tue Dec  8 10:53:50 2026...
+INFO: [Common 17-206] Exiting xsim at Fri Dec 11 23:33:03 2026...
