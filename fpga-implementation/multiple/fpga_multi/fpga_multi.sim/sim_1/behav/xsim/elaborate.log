@@ -1,0 +1,12 @@
+Vivado Simulator v2025.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: D:/sathvik/programs/2025.2/Vivado/bin/unwrapped/win64.o/xelab.exe --incr --debug typical --relax --mt 2 -L xil_defaultlib -L blk_mem_gen_v8_4_12 -L unisims_ver -L unimacro_ver -L secureip -L xpm --snapshot tb_openpulse_top_behav xil_defaultlib.tb_openpulse_top xil_defaultlib.glbl -log elaborate.log 
+Using 2 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+ERROR: [VRFC 10-3180] cannot find port 'sim_frame_override_data' on this module [C:/Users/sathv/OneDrive/Desktop/project-work/mini-project/hardware/sim/tb_openpulse_top.v:36]
+ERROR: [VRFC 10-3180] cannot find port 'sim_frame_override_en' on this module [C:/Users/sathv/OneDrive/Desktop/project-work/mini-project/hardware/sim/tb_openpulse_top.v:35]
+ERROR: [VRFC 10-8530] module 'systolic_array_4x4_default' is ignored due to previous errors [C:/Users/sathv/OneDrive/Desktop/project-work/mini-project/fpga-implementation/shared/systolic_array_4x4.v:3]
+ERROR: [VRFC 10-8530] module 'blk_mem_gen_v8_4_12(C_FAMILY="artix7",C_XDEVICEFAMILY="artix7",C_ELABORATION_DIR="./",C_AXI_TYPE=1,C_MEM_TYPE=0,C_PRIM_TYPE=1,C_LOAD_INIT_FILE=1,C_INIT_FILE_NAME="conv1_weights_rom.mif",C_INIT_FILE="conv1_weights_rom.mem",C_WRITE_WIDTH_A=8,C_READ_WIDTH_A=8,C_WRITE_DEPTH_A=36,C_READ_DEPTH_A=36,C_ADDRA_WIDTH=6,C_INITB_VAL="0",C_HAS_ENB=0,C_WRITE_WIDTH_B=8,C_READ_WIDTH_B=8,C_WRITE_DEPTH_B=36,C_READ_DEPTH_B=36,C_ADDRB_WIDTH=6,C_HAS_MEM_OUTPUT_REGS_A=1,C_SIM_COLLISION_CHECK="ALL",C_COMMON_CLK=0,C_COUNT_36K_BRAM="0",C_COUNT_18K_BRAM="1",C_EST_POWER_SUMMARY="Estimated_Power_for_IP_____:_____2.54005_mW")' is ignored due to previous errors [/wrk/ci/prod/2025.2/sw/continuous/3083/output/customer/vivado/data/ip/xilinx/blk_mem_gen_v8_4/simulation/blk_mem_gen_v8_4.v:3540]
+ERROR: [XSIM 43-3322] Static elaboration of top level Verilog design unit(s) in library work failed.

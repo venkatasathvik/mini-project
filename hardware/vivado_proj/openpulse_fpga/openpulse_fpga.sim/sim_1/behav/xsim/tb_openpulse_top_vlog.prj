@@ -1,5 +1,8 @@
 # compile verilog/system verilog design source files
-verilog xil_defaultlib  --include "D:/sathvik/programs/2025.2/Vivado/data/rsb/busdef" \
+verilog blk_mem_gen_v8_4_12  --include "D:/sathvik/programs/2025.2/Vivado/data/rsb/busdef" --include "../../../../openpulse_fpga.ip_user_files/ipstatic" \
+"../../../../openpulse_fpga.ip_user_files/ipstatic/simulation/blk_mem_gen_v8_4.v" \
+
+verilog xil_defaultlib  --include "D:/sathvik/programs/2025.2/Vivado/data/rsb/busdef" --include "../../../../openpulse_fpga.ip_user_files/ipstatic" \
 "../../../../openpulse_fpga.gen/sources_1/ip/fc_weights_rom/sim/fc_weights_rom.v" \
 "../../../../openpulse_fpga.gen/sources_1/ip/frame_img_rom/sim/frame_img_rom.v" \
 "../../../../openpulse_fpga.gen/sources_1/ip/conv1_weights_rom/sim/conv1_weights_rom.v" \

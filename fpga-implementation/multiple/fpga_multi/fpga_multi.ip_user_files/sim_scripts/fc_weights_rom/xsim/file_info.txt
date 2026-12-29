@@ -1,0 +1,2 @@
+fc_weights_rom.v,verilog,xil_defaultlib,../../../../fpga_multi.gen/sources_1/ip/fc_weights_rom/sim/fc_weights_rom.v,incdir="D:/sathvik/programs/2025.2/Vivado/data/rsb/busdef"
+glbl.v,Verilog,xil_defaultlib,glbl.v

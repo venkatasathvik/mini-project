@@ -1,0 +1,7 @@
+verilog xil_defaultlib -i "D:/sathvik/programs/2025.2/Vivado/data/rsb/busdef" \
+"../../../../fpga_multi.gen/sources_1/ip/frame_img_rom/sim/frame_img_rom.v" \
+
+verilog xil_defaultlib "glbl.v"
+
+# Do not sort compile order
+nosort
