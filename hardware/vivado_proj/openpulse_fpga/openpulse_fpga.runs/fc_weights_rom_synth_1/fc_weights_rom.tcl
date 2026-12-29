@@ -61,7 +61,7 @@ set_param general.usePosixSpawnForFork 1
 set_param project.vivado.isBlockSynthRun true
 set_msg_config -msgmgr_mode ooc_run
 OPTRACE "Creating in-memory project" START { }
-create_project -in_memory -part xc7s50csga324-1
+create_project -in_memory -part xc7a100tcsg324-1
 
 set_param project.singleFileAddWarning.threshold 0
 set_param project.compositeFile.enableAutoGeneration 0
@@ -69,7 +69,7 @@ set_param synth.vivado.isSynthRun true
 set_msg_config -source 4 -id {IP_Flow 19-2162} -severity warning -new_severity info
 set_property webtalk.parent_dir {C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/vivado_proj/openpulse_fpga/openpulse_fpga.cache/wt} [current_project]
 set_property parent.project_path {C:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/vivado_proj/openpulse_fpga/openpulse_fpga.xpr} [current_project]
-set_property XPM_LIBRARIES XPM_MEMORY [current_project]
+set_property XPM_LIBRARIES {XPM_CDC XPM_MEMORY} [current_project]
 set_property default_lib xil_defaultlib [current_project]
 set_property target_language Verilog [current_project]
 set_property ip_output_repo {c:/Users/sathv/OneDrive/Desktop/project work/mini-project/hardware/vivado_proj/openpulse_fpga/openpulse_fpga.cache/ip} [current_project]
@@ -100,7 +100,7 @@ if { $cacheID == "" } {
 close [open __synthesis_is_running__ w]
 
 OPTRACE "synth_design" START { }
-synth_design -top fc_weights_rom -part xc7s50csga324-1 -incremental_mode off -mode out_of_context
+synth_design -top fc_weights_rom -part xc7a100tcsg324-1 -incremental_mode off -mode out_of_context
 OPTRACE "synth_design" END { }
 OPTRACE "Write IP Cache" START { }
 

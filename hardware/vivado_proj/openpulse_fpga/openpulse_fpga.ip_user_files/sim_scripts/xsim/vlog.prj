@@ -1,10 +1,11 @@
-sv xpm -i "D:/sathvik/programs/2025.2/Vivado/data/rsb/busdef" \
+sv xpm -i "D:/sathvik/programs/2025.2/Vivado/data/rsb/busdef" --include "../../../openpulse_fpga.gen/sources_1/ip/clk_wiz_0" \
+"D:/sathvik/programs/2025.2/Vivado/data/ip/xpm/xpm_cdc/hdl/xpm_cdc.sv" \
 "D:/sathvik/programs/2025.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv" \
 
-verilog blk_mem_gen_v8_4_12 -i "D:/sathvik/programs/2025.2/Vivado/data/rsb/busdef" \
+verilog blk_mem_gen_v8_4_12 -i "D:/sathvik/programs/2025.2/Vivado/data/rsb/busdef" --include "../../../openpulse_fpga.gen/sources_1/ip/clk_wiz_0" \
 "../../ipstatic/simulation/blk_mem_gen_v8_4.v" \
 
-verilog xil_defaultlib -i "D:/sathvik/programs/2025.2/Vivado/data/rsb/busdef" \
+verilog xil_defaultlib -i "D:/sathvik/programs/2025.2/Vivado/data/rsb/busdef" --include "../../../openpulse_fpga.gen/sources_1/ip/clk_wiz_0" \
 "../../../openpulse_fpga.gen/sources_1/ip/fc_weights_rom/sim/fc_weights_rom.v" \
 "../../../openpulse_fpga.gen/sources_1/ip/frame_img_rom/sim/frame_img_rom.v" \
 "../../../openpulse_fpga.gen/sources_1/ip/conv1_weights_rom/sim/conv1_weights_rom.v" \

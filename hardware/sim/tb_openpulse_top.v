@@ -4,7 +4,7 @@ module tb_openpulse_top;
     reg clk = 1'b0;
     reg rst = 1'b1;
     reg start = 1'b0;
-
+    reg [7:0] all_tiles [0:(20*16384)-1];
     wire               done;
     wire               is_cloudy;
     wire signed [31:0] final_logit;

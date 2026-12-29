@@ -24,9 +24,9 @@ eval( EAInclude(ISEJScriptLib) );
 
 
 // pre-commands:
-ISETouchFile( "init_design", "begin" );
+ISETouchFile( "write_bitstream", "begin" );
 ISEStep( "vivado",
-         "-log openpulse_top.vdi -applog -m64 -product Vivado -messageDb vivado.pb -mode batch -source openpulse_top.tcl -notrace" );
+         "-log nexys_a7_vis_top.vdi -applog -m64 -product Vivado -messageDb vivado.pb -mode batch -source nexys_a7_vis_top.tcl -notrace" );
 
 
 

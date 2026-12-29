@@ -24,7 +24,7 @@ eval( EAInclude(ISEJScriptLib) );
 
 
 ISEStep( "vivado",
-         "-log openpulse_top.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source openpulse_top.tcl" );
+         "-log nexys_a7_vis_top.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source nexys_a7_vis_top.tcl" );
 
 
 
