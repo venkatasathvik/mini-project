@@ -266,10 +266,7 @@ To validate OpenPulse on physical silicon beyond static single-tile simulation, 
 ---
 
 ## 13. Ongoing Work (Next Phase)
-
-- **Nexys A7 Timing Closure & Bit-Exact Alignment:** Drop `clk_wiz_0` to `85 MHz` (`WNS >= 0.000 ns`) and align the 1-cycle BRAM read latency for 20/20 bit-exact hardware-to-simulation logit equality.
 - **Infrared (IR) Implementation (Separate Folder):** Build a dedicated `infrared-implementation/` pipeline covering IR slicing, training, Python golden model, Vivado simulation, and FPGA deployment.
-- **Live Optical Sensor Interface:** Replace UART host streaming with a real-time camera stream (MIPI CSI-2 / DVP).
 - **Dynamic Weight Reloading:** Add a lightweight soft-core controller (RISC-V / MicroBlaze) to update `.coe` weights in orbit without full bitstream reflashing.
 
 ---
