@@ -59,7 +59,7 @@ mini-project/
 ├── output_coe_files/               # Exported conv1, fc, test_clear, and test_cloudy .coe files
 ├── hardware/                       # Spartan-7 Vivado project, RTL (mac_pe, systolic_array_4x4, vpg_top, openpulse_top), sim, constraints.xdc
 ├── fpga-implementation/            # Nexys A7-100T live 20-tile deployment (nexys_a7_vis_top.v, openpulse_top.v, xdc, tiles_20x16384.hex, UART scripts)
-└── output screenshots/             # Waveforms, schematics, accuracy & Vivado reports
+└── output screenshots/             # Waveforms, schematics, accuracy, Vivado & live FPGA UART reports
 ```
 
 ### AI-to-Hardware Co-Design Requirements
@@ -263,14 +263,17 @@ To validate OpenPulse on physical silicon beyond static single-tile simulation, 
 
 #### Live Nexys A7 20-Tile UART Output (PowerShell)
 
-![Nexys A7 20-Tile Live FPGA UART Output](output%screenshots/fpga%20%tile%implementation%output%.png)
+![Nexys A7 20-Tile Live FPGA UART Output](output%20screenshots/fpga%2020%20tile%20implementation%20output%20.png)
 
 > **Timing Note (`xc7a100tcsg324-1`):** At `90 MHz`, `impl_1` reports `WNS = -0.128 ns` (`TNS = -0.393 ns`, 5 failing setup endpoints; Hold `0.012 ns` and Pulse Width `3.000 ns` pass). Lowering `clk_wiz_0` to **`85 MHz`** and setting `CLK_HZ = 85_000_000` in `nexys_a7_vis_top.v` closes timing cleanly.
 
 ---
 
 ## 13. Ongoing Work (Next Phase)
+
+- **Nexys A7 Timing Closure & Bit-Exact Alignment:** Drop `clk_wiz_0` to `85 MHz` (`WNS >= 0.000 ns`) and align the 1-cycle BRAM read latency for 20/20 bit-exact hardware-to-simulation logit equality.
 - **Infrared (IR) Implementation (Separate Folder):** Build a dedicated `infrared-implementation/` pipeline covering IR slicing, training, Python golden model, Vivado simulation, and FPGA deployment.
+- **Live Optical Sensor Interface:** Replace UART host streaming with a real-time camera stream (MIPI CSI-2 / DVP).
 - **Dynamic Weight Reloading:** Add a lightweight soft-core controller (RISC-V / MicroBlaze) to update `.coe` weights in orbit without full bitstream reflashing.
 
 ---
