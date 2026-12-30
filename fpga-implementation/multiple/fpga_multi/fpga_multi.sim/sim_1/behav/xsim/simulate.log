@@ -1,0 +1,33 @@
+Time resolution is 1 ps
+ Block Memory Generator module loading initial data...
+ Block Memory Generator data initialization complete.
+Block Memory Generator module tb_openpulse_top.dut.u_conv1_rom.inst.native_mem_module.blk_mem_gen_v8_4_12_inst is using a behavioral model for simulation which will not precisely model memory collision behavior.
+ Block Memory Generator module loading initial data...
+ Block Memory Generator data initialization complete.
+Block Memory Generator module tb_openpulse_top.dut.u_frame_rom.inst.native_mem_module.blk_mem_gen_v8_4_12_inst is using a behavioral model for simulation which will not precisely model memory collision behavior.
+ Block Memory Generator module loading initial data...
+ Block Memory Generator data initialization complete.
+Block Memory Generator module tb_openpulse_top.dut.u_fc_rom.inst.native_mem_module.blk_mem_gen_v8_4_12_inst is using a behavioral model for simulation which will not precisely model memory collision behavior.
+WARNING: File tiles_20x16384.hex referenced on D:/sathvik/programs/2025.2/Vivado/data/ip/xilinx/blk_mem_gen_v8_4/simulation/blk_mem_gen_v8_4.v at line 3300 cannot be opened for reading. Please ensure that this file is available in the current working directory or parent directory of xsim.dir location specified via -xsimdir switch.
+Tile 0 | cycles=52264 | logit32=4006097 (0x003d20d1) | logit48=4006097 | cloudy=1 (CLOUDY)
+Tile 1 | cycles=52264 | logit32=49757 (0x0000c25d) | logit48=49757 | cloudy=1 (CLOUDY)
+Tile 2 | cycles=52264 | logit32=-2792170 (0xffd56516) | logit48=-2792170 | cloudy=0 ( CLEAR)
+Tile 3 | cycles=52264 | logit32=7259721 (0x006ec649) | logit48=7259721 | cloudy=1 (CLOUDY)
+Tile 4 | cycles=52264 | logit32=1699196 (0x0019ed7c) | logit48=1699196 | cloudy=1 (CLOUDY)
+Tile 5 | cycles=52264 | logit32=26683 (0x0000683b) | logit48=26683 | cloudy=1 (CLOUDY)
+Tile 6 | cycles=52264 | logit32=3180368 (0x00308750) | logit48=3180368 | cloudy=1 (CLOUDY)
+Tile 7 | cycles=52264 | logit32=2144982 (0x0020bad6) | logit48=2144982 | cloudy=1 (CLOUDY)
+Tile 8 | cycles=52264 | logit32=10104655 (0x009a2f4f) | logit48=10104655 | cloudy=1 (CLOUDY)
+Tile 9 | cycles=52264 | logit32=-81643 (0xfffec115) | logit48=-81643 | cloudy=0 ( CLEAR)
+Tile 10 | cycles=52264 | logit32=-3163398 (0xffcfbafa) | logit48=-3163398 | cloudy=0 ( CLEAR)
+Tile 11 | cycles=52264 | logit32=7171422 (0x006d6d5e) | logit48=7171422 | cloudy=1 (CLOUDY)
+Tile 12 | cycles=52264 | logit32=1101786 (0x0010cfda) | logit48=1101786 | cloudy=1 (CLOUDY)
+Tile 13 | cycles=52264 | logit32=-1158515 (0xffee528d) | logit48=-1158515 | cloudy=0 ( CLEAR)
+Tile 14 | cycles=52264 | logit32=3491371 (0x0035462b) | logit48=3491371 | cloudy=1 (CLOUDY)
+Tile 15 | cycles=52264 | logit32=1666352 (0x00196d30) | logit48=1666352 | cloudy=1 (CLOUDY)
+Tile 16 | cycles=52264 | logit32=9975730 (0x009837b2) | logit48=9975730 | cloudy=1 (CLOUDY)
+Tile 17 | cycles=52264 | logit32=-154442 (0xfffda4b6) | logit48=-154442 | cloudy=0 ( CLEAR)
+Tile 18 | cycles=52264 | logit32=-2535393 (0xffd9501f) | logit48=-2535393 | cloudy=0 ( CLEAR)
+Tile 19 | cycles=52264 | logit32=8227989 (0x007d8c95) | logit48=8227989 | cloudy=1 (CLOUDY)
+$finish called at time : 10454515 ns : File "C:/Users/sathv/OneDrive/Desktop/project-work/mini-project/hardware/sim/tb_openpulse_top.v" Line 97
+INFO: xsimkernel Simulation Memory Usage: 25688 KB (Peak: 25688 KB), Simulation CPU Usage: 10874 ms

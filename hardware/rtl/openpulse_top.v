@@ -4,6 +4,10 @@ module openpulse_top (
     input  wire               clk,
     input  wire               rst,
     input  wire               start,
+`ifdef SIM_FRAME_OVERRIDE
+    input  wire               sim_frame_override_en,
+    input  wire        [7:0]  sim_frame_override_data,
+`endif
 
     output reg                done,
     output wire               is_cloudy,
@@ -31,6 +35,7 @@ module openpulse_top (
     wire [7:0]  conv_w_dout;
 
     wire [13:0] frame_addr;
+    wire [7:0]  frame_rom_dout;
     wire [7:0]  frame_dout;
 
     reg         fc_busy;
@@ -48,8 +53,14 @@ module openpulse_top (
     frame_img_rom u_frame_rom (
         .clka  (clk),
         .addra (frame_addr),
-        .douta (frame_dout)
+        .douta (frame_rom_dout)
     );
+
+`ifdef SIM_FRAME_OVERRIDE
+    assign frame_dout = sim_frame_override_en ? sim_frame_override_data : frame_rom_dout;
+`else
+    assign frame_dout = frame_rom_dout;
+`endif
 
     fc_weights_rom u_fc_rom (
         .clka  (clk),
@@ -107,7 +118,6 @@ module openpulse_top (
         weights_flat = 128'd0;
         case (pass_sel)
             2'd0: begin
-                // Row 0 = tap 0, Row 1 = tap 1, Row 2 = tap 2, Row 3 = tap 3
                 weights_flat[  7:  0] = conv_w0[0]; weights_flat[ 15:  8] = conv_w1[0];
                 weights_flat[ 23: 16] = conv_w2[0]; weights_flat[ 31: 24] = conv_w3[0];
                 weights_flat[ 39: 32] = conv_w0[1]; weights_flat[ 47: 40] = conv_w1[1];
@@ -118,7 +128,6 @@ module openpulse_top (
                 weights_flat[119:112] = conv_w2[3]; weights_flat[127:120] = conv_w3[3];
             end
             2'd1: begin
-                // Row 0 = tap 4, Row 1 = tap 5, Row 2 = tap 6, Row 3 = tap 7
                 weights_flat[  7:  0] = conv_w0[4]; weights_flat[ 15:  8] = conv_w1[4];
                 weights_flat[ 23: 16] = conv_w2[4]; weights_flat[ 31: 24] = conv_w3[4];
                 weights_flat[ 39: 32] = conv_w0[5]; weights_flat[ 47: 40] = conv_w1[5];
@@ -129,7 +138,6 @@ module openpulse_top (
                 weights_flat[119:112] = conv_w2[7]; weights_flat[127:120] = conv_w3[7];
             end
             default: begin
-                // Pass 2: Row 0 = tap 8, Rows 1..3 = 0
                 weights_flat[  7:  0] = conv_w0[8]; weights_flat[ 15:  8] = conv_w1[8];
                 weights_flat[ 23: 16] = conv_w2[8]; weights_flat[ 31: 24] = conv_w3[8];
             end
@@ -167,7 +175,6 @@ module openpulse_top (
     reg signed [7:0] rn_l, rn_c, rn_r;
 
     always @(*) begin
-        // Previous row (zero-padded when row_y == 0)
         if (row_y == 7'd0) begin
             rp_l = 8'sd0; rp_c = 8'sd0; rp_r = 8'sd0;
         end else begin
@@ -190,7 +197,6 @@ module openpulse_top (
             endcase
         end
 
-        // Current row
         case (bank_curr)
             2'd0: begin
                 rc_l = (x_pos == 7'd0)   ? 8'sd0 : row_buf0[x_m1];
@@ -209,7 +215,6 @@ module openpulse_top (
             end
         endcase
 
-        // Next row (zero-padded when row_y == 127)
         if (row_y == 7'd127) begin
             rn_l = 8'sd0; rn_c = 8'sd0; rn_r = 8'sd0;
         end else begin
@@ -306,13 +311,11 @@ module openpulse_top (
     wire signed [19:0] sum_f2 = row_psum2[out_x] + $signed(sa_psum_c2[19:0]);
     wire signed [19:0] sum_f3 = row_psum3[out_x] + $signed(sa_psum_c3[19:0]);
 
-    // ReLU via sign-bit MUX
     wire signed [19:0] relu_f0 = sum_f0[19] ? 20'sd0 : sum_f0;
     wire signed [19:0] relu_f1 = sum_f1[19] ? 20'sd0 : sum_f1;
     wire signed [19:0] relu_f2 = sum_f2[19] ? 20'sd0 : sum_f2;
     wire signed [19:0] relu_f3 = sum_f3[19] ? 20'sd0 : sum_f3;
 
-    // 2x2 Max-Pool comparators
     wire signed [19:0] max_f0 = (relu_f0 > even_pool0[out_px]) ? relu_f0 : even_pool0[out_px];
     wire signed [19:0] max_f1 = (relu_f1 > even_pool1[out_px]) ? relu_f1 : even_pool1[out_px];
     wire signed [19:0] max_f2 = (relu_f2 > even_pool2[out_px]) ? relu_f2 : even_pool2[out_px];
@@ -331,9 +334,7 @@ module openpulse_top (
                 row_psum2[out_x] <= sum_f2;
                 row_psum3[out_x] <= sum_f3;
             end else begin
-                // Pass 2: ReLU + 2x2 MaxPool
                 if (!row_y[0]) begin
-                    // Even row
                     if (!out_x[0]) begin
                         even_pool0[out_px] <= relu_f0;
                         even_pool1[out_px] <= relu_f1;
@@ -346,7 +347,6 @@ module openpulse_top (
                         even_pool3[out_px] <= max_f3;
                     end
                 end else begin
-                    // Odd row
                     if (!out_x[0]) begin
                         even_pool0[out_px] <= max_f0;
                         even_pool1[out_px] <= max_f1;
@@ -414,15 +414,12 @@ module openpulse_top (
             fc_pipe_act   <= 20'sd0;
             fc_acc        <= 48'sd0;
         end else begin
-            // Track active inference cycles
             if (state != S_IDLE && state != S_DONE)
                 cycle_count <= cycle_count + 32'd1;
 
-            // Track systolic array output column index
             if (sa_valid_out)
                 out_x <= (out_x == 7'd127) ? 7'd0 : (out_x + 7'd1);
 
-            // Concurrent FC MAC pipeline
             if (fc_pipe_valid)
                 fc_acc <= fc_acc + {{20{fc_prod[27]}}, fc_prod};
 
@@ -440,7 +437,6 @@ module openpulse_top (
                 fc_pipe_act   <= 20'sd0;
             end
 
-            // Main FSM transitions
             case (state)
                 S_IDLE: begin
                     done <= 1'b0;

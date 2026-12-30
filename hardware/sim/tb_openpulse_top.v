@@ -1,5 +1,5 @@
 `timescale 1ns / 1ps
-`define SIM_FRAME_OVERRIDE
+//`define SIM_FRAME_OVERRIDE
 
 module tb_openpulse_top;
     reg clk   = 1'b0;

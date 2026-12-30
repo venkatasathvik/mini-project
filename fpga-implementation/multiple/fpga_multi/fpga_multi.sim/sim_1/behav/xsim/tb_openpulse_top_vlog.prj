@@ -1,5 +1,5 @@
 # compile verilog/system verilog design source files
-verilog xil_defaultlib  --include "D:/sathvik/programs/2025.2/Vivado/data/rsb/busdef" \
+verilog xil_defaultlib  --include "D:/sathvik/programs/2025.2/Vivado/data/rsb/busdef" -d "SIM_FRAME_OVERRIDE=1" \
 "../../../../fpga_multi.gen/sources_1/ip/fc_weights_rom/sim/fc_weights_rom.v" \
 "../../../../fpga_multi.gen/sources_1/ip/frame_img_rom/sim/frame_img_rom.v" \
 "../../../../fpga_multi.gen/sources_1/ip/conv1_weights_rom/sim/conv1_weights_rom.v" \

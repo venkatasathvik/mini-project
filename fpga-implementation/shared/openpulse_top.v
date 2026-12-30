@@ -4,11 +4,10 @@ module openpulse_top (
     input  wire               clk,
     input  wire               rst,
     input  wire               start,
-`ifdef SIM_FRAME_OVERRIDE
-    input  wire               sim_frame_override_en,
-    input  wire        [7:0]  sim_frame_override_data,
-`endif
+    input  wire               ext_frame_en,
+    input  wire        [7:0]  ext_frame_data,
 
+    output wire        [13:0] frame_addr_out,
     output reg                done,
     output wire               is_cloudy,
     output wire signed [31:0] final_logit,
@@ -46,24 +45,24 @@ module openpulse_top (
 
     conv1_weights_rom u_conv1_rom (
         .clka  (clk),
+        .ena   (1'b1),
         .addra (conv_w_addr),
         .douta (conv_w_dout)
     );
 
     frame_img_rom u_frame_rom (
         .clka  (clk),
+        .ena   (1'b1),
         .addra (frame_addr),
         .douta (frame_rom_dout)
     );
 
-`ifdef SIM_FRAME_OVERRIDE
-    assign frame_dout = sim_frame_override_en ? sim_frame_override_data : frame_rom_dout;
-`else
-    assign frame_dout = frame_rom_dout;
-`endif
+    assign frame_addr_out = frame_addr;
+    assign frame_dout     = ext_frame_en ? ext_frame_data : frame_rom_dout;
 
     fc_weights_rom u_fc_rom (
         .clka  (clk),
+        .ena   (1'b1),
         .addra (fc_rom_addr),
         .douta (fc_rom_dout)
     );

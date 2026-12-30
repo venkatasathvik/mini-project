@@ -89,12 +89,29 @@ module nexys_a7_vis_top #(
     end
 
     // -------------------------------------------------------------------------
+    // 2b. 16 KB UART Frame Buffer (Inferred BRAM, 1-cycle read latency)
+    // -------------------------------------------------------------------------
+    (* ram_style = "block" *) reg [7:0] uart_frame_ram [0:TILE_BYTES-1];
+    wire [13:0] core_frame_addr;
+    reg  [7:0]  uart_frame_dout;
+
+    always @(posedge clk_90m) begin
+        if (!busy && rx_byte_valid) begin
+            uart_frame_ram[rx_byte_cnt] <= rx_byte_data;
+        end
+        uart_frame_dout <= uart_frame_ram[core_frame_addr];
+    end
+
+    // -------------------------------------------------------------------------
     // 3. OpenPulse VIS Core Instantiation
     // -------------------------------------------------------------------------
     openpulse_top u_openpulse_top (
         .clk            (clk_90m),
         .rst            (sys_rst),
         .start          (core_start),
+        .ext_frame_en   (1'b1),
+        .ext_frame_data (uart_frame_dout),
+        .frame_addr_out (core_frame_addr),
         .done           (core_done),
         .is_cloudy      (core_is_cloudy),
         .final_logit    (core_final_logit),

@@ -13,6 +13,5 @@ INFO: [VRFC 10-311] analyzing module systolic_array_4x4
 INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/sathv/OneDrive/Desktop/project-work/mini-project/fpga-implementation/shared/vpg_top.v" into library xil_defaultlib
 INFO: [VRFC 10-311] analyzing module vpg_top
 INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/sathv/OneDrive/Desktop/project-work/mini-project/hardware/sim/tb_openpulse_top.v" into library xil_defaultlib
+WARNING: [VRFC 10-3381] ignoring re-definition of command line macro 'SIM_FRAME_OVERRIDE' [C:/Users/sathv/OneDrive/Desktop/project-work/mini-project/hardware/sim/tb_openpulse_top.v:2]
 INFO: [VRFC 10-311] analyzing module tb_openpulse_top
-INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/sathv/OneDrive/Desktop/project-work/mini-project/fpga-implementation/multiple/fpga_multi/fpga_multi.sim/sim_1/behav/xsim/glbl.v" into library xil_defaultlib
-INFO: [VRFC 10-311] analyzing module glbl

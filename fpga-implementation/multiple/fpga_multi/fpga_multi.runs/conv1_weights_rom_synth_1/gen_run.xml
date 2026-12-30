@@ -1,14 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <GenRun Id="conv1_weights_rom_synth_1" LaunchPart="xc7a100tcsg324-1" LaunchTime="1798565696">
-  <File Type="PA-TCL" Name="conv1_weights_rom.tcl"/>
   <File Type="REPORTS-TCL" Name="conv1_weights_rom_reports.tcl"/>
-  <File Type="RDS-RDS" Name="conv1_weights_rom.vds"/>
-  <File Type="RDS-PROPCONSTRS" Name="conv1_weights_rom_drc_synth.rpt"/>
   <File Type="RDS-UTIL" Name="conv1_weights_rom_utilization_synth.rpt"/>
   <File Type="RDS-UTIL-PB" Name="conv1_weights_rom_utilization_synth.pb"/>
+  <File Type="PA-TCL" Name="conv1_weights_rom.tcl"/>
+  <File Type="RDS-RDS" Name="conv1_weights_rom.vds"/>
   <File Type="RDS-DCP" Name="conv1_weights_rom.dcp"/>
-  <File Type="VDS-TIMINGSUMMARY" Name="conv1_weights_rom_timing_summary_synth.rpt"/>
-  <File Type="VDS-TIMING-PB" Name="conv1_weights_rom_timing_summary_synth.pb"/>
   <FileSet Name="sources" Type="BlockSrcs" RelSrcDir="$PSRCDIR/conv1_weights_rom" RelGenDir="$PGENDIR/conv1_weights_rom">
     <File Path="$PSRCDIR/sources_1/ip/conv1_weights_rom/conv1_weights_rom.xci">
       <FileInfo>
@@ -42,9 +39,7 @@
     </Config>
   </FileSet>
   <Strategy Version="1" Minor="2">
-    <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2025">
-      <Desc>Vivado Synthesis Defaults</Desc>
-    </StratHandle>
+    <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2025"/>
     <Step Id="synth_design"/>
   </Strategy>
 </GenRun>
