@@ -1,7 +1,7 @@
 `timescale 1ns / 1ps
 
 module nexys_a7_vis_top #(
-    parameter integer CLK_HZ     = 90_000_000,
+    parameter integer CLK_HZ = 85_000_000,
     parameter integer BAUD_RATE  = 115_200,
     parameter integer TILE_BYTES = 16384
 )(

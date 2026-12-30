@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
-| Date         : Wed Dec 30 11:45:14 2026
+| Date         : Wed Dec 30 11:57:12 2026
 | Host         : Sathvik running 64-bit major release  (build 9200)
 | Command      : report_utilization -file nexys_a7_vis_top_utilization_synth.rpt -pb nexys_a7_vis_top_utilization_synth.pb
 | Design       : nexys_a7_vis_top
@@ -157,9 +157,9 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 +----------+------+---------------------+
 | FDRE     | 1143 |        Flop & Latch |
 | LUT6     |  861 |                 LUT |
-| LUT4     |  757 |                 LUT |
-| LUT5     |  604 |                 LUT |
-| LUT2     |  513 |                 LUT |
+| LUT4     |  759 |                 LUT |
+| LUT5     |  602 |                 LUT |
+| LUT2     |  512 |                 LUT |
 | RAMD64E  |  328 |  Distributed Memory |
 | CARRY4   |  312 |          CarryLogic |
 | RAMS64E  |  240 |  Distributed Memory |
