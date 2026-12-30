@@ -263,7 +263,7 @@ To validate OpenPulse on physical silicon beyond static single-tile simulation, 
 
 #### Live Nexys A7 20-Tile UART Output (PowerShell)
 
-![Nexys A7 20-Tile Live FPGA UART Output](output%20screenshots/fpga_20_tile_uart_output.png)
+![Nexys A7 20-Tile Live FPGA UART Output](output%screenshots/fpga%20%tile%implementation%output%.png)
 
 > **Timing Note (`xc7a100tcsg324-1`):** At `90 MHz`, `impl_1` reports `WNS = -0.128 ns` (`TNS = -0.393 ns`, 5 failing setup endpoints; Hold `0.012 ns` and Pulse Width `3.000 ns` pass). Lowering `clk_wiz_0` to **`85 MHz`** and setting `CLK_HZ = 85_000_000` in `nexys_a7_vis_top.v` closes timing cleanly.
 
